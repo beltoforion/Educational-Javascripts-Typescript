@@ -94,6 +94,34 @@
             "webRoot": "${workspaceFolder}"
         },
         {
+            "name": "tidal-acceleration",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/tidal-acceleration/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "lunar-laser-ranging",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/lunar-laser-ranging/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "retroreflector",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/retroreflector/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "tidal-friction",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/tidal-friction/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
             "name": "tides",
             "type": "chrome",
             "request": "launch",

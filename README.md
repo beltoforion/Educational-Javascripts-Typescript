@@ -16,10 +16,14 @@ main folder for an overview, or the `index.html` inside an applet's folder.
 | [`applets/exoplanet-transit`](applets/exoplanet-transit) | Finding planets by transits | [Transit Method](https://beltoforion.de/en/exoplanets/transit-method.php) | none |
 | [`applets/game-of-life`](applets/game-of-life) | John Conway's Game of Life | [Conway's Game of Life](https://beltoforion.de/en/game_of_life) | TypeScript |
 | [`applets/harmonic-oscillator`](applets/harmonic-oscillator) | Analytic solution of the damped harmonic oscillator | [Damped Harmonic Oscillator](https://beltoforion.de/en/harmonic_oscillator) | TypeScript |
+| [`applets/lunar-laser-ranging`](applets/lunar-laser-ranging) | Earth and Moon to scale, with laser pulses travelling between them in real time | – | none |
 | [`applets/magnetic-pendulum`](applets/magnetic-pendulum) | Basins of attraction of a pendulum over magnets | [The Magnetic Pendulum](https://beltoforion.de/en/magnetic-pendulum) | none |
 | [`applets/planetary-disk`](applets/planetary-disk) | Dust disk around the Sun with Lagrange points and Trojans | – | none |
 | [`applets/protoplanetary-disk`](applets/protoplanetary-disk) | A cloud of gas and dust settles into a disk and forms protoplanets (WebGL2) | – | none |
+| [`applets/retroreflector`](applets/retroreflector) | How a retroreflector returns light to its source, compared with a flat mirror | – | none |
 | [`applets/simulated-evolution`](applets/simulated-evolution) | Microbes evolving their movement patterns | [Simulating Evolution](https://beltoforion.de/en/simulated-evolution) | none |
+| [`applets/tidal-acceleration`](applets/tidal-acceleration) | Tides from free fall: the difference in the Moon's pull, with Earth held, falling or orbiting | – | none |
+| [`applets/tidal-friction`](applets/tidal-friction) | How tides slow Earth's rotation and push the Moon outward | [Tides: simulation](https://beltoforion.de/en/tides/simulation.php) | none |
 | [`applets/tides`](applets/tides) | Tidal forces of Moon and Sun | [Tides Explained](https://beltoforion.de/en/tides) | webpack |
 | [`applets/wator`](applets/wator) | Wa-Tor predator-prey simulation | [World of Wator](https://beltoforion.de/en/wator) | none |
 
@@ -105,6 +109,39 @@ is a set of plain scripts under its own global namespace (`Doppler`, `Microlensi
 `{ setPaused, seek, destroy }`; `embed.html?lang=en` is a bare page for an iframe. All of
 them are schematics, deliberately not to scale. `npm test` runs the checks of their models.
 
+The tidal friction applet (`applets/tidal-friction`, namespace `TidalFriction`) is built on the
+same kit, which gained square buttons with a picture or sign lying on the drawing (`Shell.addIconChoice`,
+`Shell.addIconToggle`), a short message on the drawing (`Shell.toast`) and the option to put
+the pause button on the drawing (`pauseInDrawing`) for it, and a slider (`Shell.addSlider`) that
+can lie on the drawing as well, a fullscreen button (`fullscreen`) and a small version number at
+the end of the control bar (`version`). The kit also offers a row of text buttons
+(`Shell.addChoice`), which no applet uses at present. Its drawing is 16:9, with the scene on the
+left and the chart beside it. Its Earth is not a point mass but a mesh of 197 point masses on
+rings, of uniform density, joined by springs with dampers (`js/mesh.js`, `js/tidal-model.js`).
+Moon and every mesh point attract each other.
+The tidal bulge, its angle to the Moon, the braking of Earth's rotation and the push on the
+Moon are not drawn in but come out of that calculation (`js/diagnostics.js` reads them off).
+Momentum and angular momentum are conserved to rounding error, which the tests check. The
+camera sits above the common center of mass, Earth or the Moon and, chosen separately, does
+not rotate, rotates with the Earth–Moon system or with Earth (two groups of buttons in the scene). Beneath the mesh lies a picture of the
+real Earth as seen from above the orbital plane (`js/globe.js`): because Earth's axis is tilted by
+23.5°, the north pole sits off the center of the disc and the continents turn around it. A starry sky behind the scene (`js/sky.js`) shows how the camera
+turns: the stars are points while it rests and draw trails while it rotates. `mount`
+returns `{ setPaused, setSpin, restart, destroy }`.
+
+The retroreflector applet (`applets/retroreflector`, namespace `Retroreflector`) uses the same kit
+and the same 16:9 layout; mirror and retroreflector can be turned with the mouse (`js/tilt-input.js`).
+A telescope sends a bundle of laser rays to a flat mirror and to a retroreflector (two mirrors at
+right angles, the cross-section of a corner-cube prism), both of which swing back and forth. The
+paths come from ray tracing on mirror segments (`js/optics.js`), and the chart of returned light
+over tilt counts the rays that hit the telescope again (`js/reflector-model.js`). `mount` returns
+`{ setPaused, setTilt, destroy }`.
+
+The lunar laser ranging applet (`applets/lunar-laser-ranging`, namespace `LunarLaserRanging`) shows
+Earth, Moon and their mean distance to scale and lets short green laser pulses run between them at
+the speed of light (`js/pulse-train.js`): about 1.26 s one way, surface to surface. Only the length
+of the pulses is exaggerated. `mount` returns `{ setPaused, destroy }`.
+
 The microlensing applet shows two scenes side by side, a lens star with and without a
 planet. The distorted images are computed from the lens equation (`js/lens-system.js`,
 `js/sky-raster.js`), and the light curve is their summed brightness
@@ -127,3 +164,9 @@ The exoplanet atlas has its own maintenance scripts (`update-data.js`,
 
 MIT, see [LICENSE](LICENSE). The libraries in `third-party/` are under their own
 licenses (Phaser CE: MIT, see `third-party/phaser/license.txt`; Flotr2: MIT).
+
+The world map in `applets/tidal-friction/js/earth-map.js` is not MIT: it is "The Blue Marble:
+Land Surface, Ocean Color and Sea Ice" by NASA Goddard Space Flight Center (Reto Stöckli,
+Robert Simmon; visibleearth.nasa.gov, no. 57730), taken from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg), where it is
+listed as CC BY-SA 3.0, and scaled down. Pages that embed the applet have to carry this credit.

@@ -43,7 +43,13 @@ class SceneView {
   _planet(ctx, planet, phaseAngle, size) {
     const v = this.view, x = v.starX + planet.x, y = v.starY + planet.y;
     const r = this.model.planetRadius * size;
-    ctx.globalAlpha = 0.28;                                   // Nachtseite: schwach erkennbar
+    // Nachtseite: eine dunkle, deckende Scheibe, auf der die Oberfläche schwach erkennbar ist. Deckend,
+    // damit der Stern beim Transit nicht durch den Planeten scheint.
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.globalAlpha = 0.28;
     this.sprites.drawCentered(ctx, 'jupiter', x, y, 2 * r);
     ctx.globalAlpha = 1;
 

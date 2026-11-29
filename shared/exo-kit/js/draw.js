@@ -3,13 +3,14 @@
 'use strict';
 
 const draw = {
-  // Text mit dunklem Saum, damit er auch über Linien lesbar bleibt
+  // Text mit dunklem Saum, damit er auch über Linien lesbar bleibt. Der Saum ist so breit, wie es zur
+  // Schriftgröße passt (bei 15 Pixeln: 4).
   text(ctx, font, text, x, y, align, color) {
     ctx.font = font;
     ctx.textAlign = align || 'left';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = (parseFloat(font) || 15) * 4 / 15;
     ctx.setLineDash([]);
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
     ctx.strokeText(text, x, y);
@@ -20,8 +21,13 @@ const draw = {
   // Überschrift einer Szene, mittig um cx, mit einem Strich in der Farbe ihrer Kurve davor
   caption(ctx, font, text, color, cx, y) {
     ctx.font = font;
-    const width = ctx.measureText(text).width, swatch = 22, gap = 8;
-    const left = cx - (width + swatch + gap) / 2;
+    draw.legend(ctx, font, text, color, cx - (ctx.measureText(text).width + 22 + 8) / 2, y);
+  },
+
+  // Eintrag einer Legende: ein Strich in der Farbe der Kurve, der bei left beginnt, dahinter ihr Name.
+  // Untereinander gesetzte Einträge mit gleichem left stehen damit bündig.
+  legend(ctx, font, text, color, left, y) {
+    const swatch = 22, gap = 8;
     ctx.strokeStyle = color;
     ctx.lineWidth = 3.5;
     ctx.lineCap = 'round';

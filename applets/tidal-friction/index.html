@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Gezeitenreibung</title>
+	<link rel="stylesheet" href="../../shared/demo/applet.css"/>
+	<link rel="stylesheet" href="../../shared/exo-kit/exo-kit.css"/>
+</head>
+<body>
+<div class="page">
+
+	<nav class="appnav">
+		<a href="../../index.html">← Alle Applets</a>
+		<a href="https://beltoforion.de/de/gezeiten/gezeiten_applet.php">Artikel auf beltoforion.de</a>
+	</nav>
+
+	<h1>Gezeitenreibung</h1>
+	<p>Der Mond zieht die Erde in die Länge: Es entstehen zwei Flutberge. Dreht sich die Erde schneller, als
+	   der Mond umläuft, schleppt sie die Flutberge mit, sodass der nahe Flutberg dem Mond ein Stück
+	   vorauseilt. Der Mond zieht an diesem Flutberg stärker als am fernen und bremst so die Erddrehung;
+	   umgekehrt zieht der vorauseilende Flutberg den Mond in Bahnrichtung nach vorn. Die Tage werden
+	   länger, und der Mond entfernt sich.</p>
+
+	<div id="applet"></div>
+
+	<p class="hint">Die Erde ist hier ein Netz aus 197 Massepunkten, die durch Federn mit Dämpfern verbunden
+	   sind, mit überall gleicher Dichte. Mond und jeder Punkt ziehen sich gegenseitig an. Der Flutberg, sein Winkel
+	   zum Mond und die beiden Pfeile sind nicht eingezeichnet, sondern ergeben sich aus dieser Rechnung.
+	   Mit dem Regler unten rechts im Bild lässt sich die Tageslänge einstellen, gemessen in Mondumläufen:
+	   Dauert ein Tag länger als ein Mondumlauf, hängt der Flutberg nach, und der Mond nähert sich. Dauert
+	   er genauso lang (gebundene Rotation), zeigt der Flutberg zum Mond, und es wird nichts übertragen.</p>
+
+	<p class="hint">Schema, nicht maßstäblich: Der Mond ist hier viel zu schwer und viel zu nah, die Erde viel
+	   zu weich, und sie dreht sich viel zu langsam (in Wirklichkeit rund 27-mal je Mondumlauf). Die
+	   Verformung ist zusätzlich fünfzehnfach überhöht gezeichnet. In Wirklichkeit entfernt sich der Mond um
+	   rund 3,8 cm im Jahr, und die Tage werden um rund 2 Millisekunden je Jahrhundert länger. Die Reibung
+	   entsteht dabei zum allergrößten Teil in den Ozeanen, nicht im festen Erdkörper wie in diesem Modell.</p>
+
+	<p class="hint">Unter dem Netz liegt ein Bild der echten Erde, von oben auf die Bahnebene gesehen. Weil
+	   die Erdachse um 23,5° geneigt ist, liegt der Nordpol nicht in der Mitte der Scheibe, und die
+	   Kontinente drehen sich um diesen versetzten Pol. Das Netz der Rechnung kennt keine Achsneigung
+	   und dreht sich um die Mitte; Bild und Netz laufen deshalb nicht Punkt für Punkt miteinander.
+	   Erdkarte: „The Blue Marble“, NASA Goddard Space Flight Center (Reto Stöckli, Robert Simmon), über
+	   <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Wikimedia Commons</a>,
+	   <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, verkleinert.</p>
+
+	<script src="../../shared/exo-kit/js/kit.js"></script>
+	<script src="../../shared/exo-kit/js/frame-loop.js"></script>
+	<script src="../../shared/exo-kit/js/sprites.js"></script>
+	<script src="../../shared/exo-kit/js/scrub-input.js"></script>
+	<script src="../../shared/exo-kit/js/draw.js"></script>
+	<script src="../../shared/exo-kit/js/chart.js"></script>
+	<script src="../../shared/exo-kit/js/observatory.js"></script>
+	<script src="../../shared/exo-kit/js/shell.js"></script>
+	<script src="js/config.js"></script>
+	<script src="js/texts.js"></script>
+	<script src="js/icons.js"></script>
+	<script src="js/mesh.js"></script>
+	<script src="js/tidal-model.js"></script>
+	<script src="js/diagnostics.js"></script>
+	<script src="js/session.js"></script>
+	<script src="js/sky.js"></script>
+	<script src="js/earth-map.js"></script>
+	<script src="js/globe.js"></script>
+	<script src="js/scene-view.js"></script>
+	<script src="js/chart-view.js"></script>
+	<script src="js/app.js"></script>
+	<script>
+	var applet = TidalFriction.mount(document.getElementById('applet'), { lang: 'de' });
+	</script>
+
+</div>
+</body>
+</html>

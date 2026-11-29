@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Retroreflektor</title>
+	<link rel="stylesheet" href="../../shared/demo/applet.css"/>
+	<link rel="stylesheet" href="../../shared/exo-kit/exo-kit.css"/>
+</head>
+<body>
+<div class="page">
+
+	<nav class="appnav">
+		<a href="../../index.html">← Alle Applets</a>
+		<a href="https://beltoforion.de/de/erdgeschichten/mond-auf-abwegen.php">Artikel auf beltoforion.de</a>
+	</nav>
+
+	<h1>Retroreflektor</h1>
+	<p>Ein Retroreflektor wirft Licht genau in die Richtung zurück, aus der es gekommen ist, gleichgültig, wie
+	   er zum Lichtstrahl steht. Das Applet vergleicht ihn mit einem ebenen Spiegel. In beiden Szenen sendet ein
+	   Teleskop ein Bündel Laserstrahlen auf einen Reflektor, der langsam hin und her schwenkt. Der ebene Spiegel
+	   lenkt den Strahl um das Doppelte seiner Neigung ab und trifft das Teleskop nur, wenn er fast genau
+	   senkrecht steht. Beim Retroreflektor wird jeder Strahl an zwei rechtwinklig zueinander stehenden
+	   Flächen gespiegelt; die beiden Ablenkungen ergeben zusammen immer genau 180°.</p>
+
+	<div id="applet"></div>
+
+	<p class="hint">Das Diagramm rechts zeigt, welcher Anteil des gesendeten Lichts bei welcher Neigung wieder beim
+	   Teleskop ankommt. Es ist nicht eingezeichnet, sondern ergibt sich aus derselben Strahlverfolgung wie die
+	   gezeichneten Strahlen. Bei großer Neigung verliert auch der Retroreflektor Licht: Strahlen am Rand
+	   treffen dann nur noch eine der beiden Flächen und werden zur Seite gelenkt. Die Neigung lässt sich von Hand
+	   einstellen: mit dem Regler unten rechts oder indem man den Spiegel oder den Retroreflektor mit der Maus
+	   anfasst und dreht. Beide drehen dabei gemeinsam.</p>
+
+	<p class="hint">Schema, nicht maßstäblich: Die Reflektoren auf dem Mond sind rund 384 000 km entfernt. Ein
+	   ebener Spiegel, der dort nur um ein tausendstel Grad schief stünde, würde den Laserstrahl um mehr als
+	   13 km am Teleskop vorbeilenken. Gezeigt ist außerdem nur ein Schnitt: Ein echtes Tripelprisma hat drei
+	   zueinander senkrechte Flächen und wirft das Licht in allen drei Raumrichtungen zurück. Der Reflektor von
+	   Apollo 11 besteht aus hundert solchen Prismen aus Quarzglas.</p>
+
+	<script src="../../shared/exo-kit/js/kit.js"></script>
+	<script src="../../shared/exo-kit/js/frame-loop.js"></script>
+	<script src="../../shared/exo-kit/js/sprites.js"></script>
+	<script src="../../shared/exo-kit/js/scrub-input.js"></script>
+	<script src="../../shared/exo-kit/js/draw.js"></script>
+	<script src="../../shared/exo-kit/js/chart.js"></script>
+	<script src="../../shared/exo-kit/js/observatory.js"></script>
+	<script src="../../shared/exo-kit/js/shell.js"></script>
+	<script src="js/config.js"></script>
+	<script src="js/texts.js"></script>
+	<script src="js/optics.js"></script>
+	<script src="js/reflector-model.js"></script>
+	<script src="js/scene-view.js"></script>
+	<script src="js/chart-view.js"></script>
+	<script src="js/tilt-input.js"></script>
+	<script src="js/app.js"></script>
+	<script>
+	var applet = Retroreflector.mount(document.getElementById('applet'), { lang: 'de' });
+	</script>
+
+</div>
+</body>
+</html>

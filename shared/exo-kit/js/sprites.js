@@ -20,6 +20,11 @@ class Sprites {
     }
   }
 
+  // Adresse des Bildes (für Knöpfe, die es zeigen)
+  url(name) {
+    return this.images[name].src;
+  }
+
   ready(name) {
     const image = this.images[name];
     return image.complete && image.naturalWidth > 0;

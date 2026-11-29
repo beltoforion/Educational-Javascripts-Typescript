@@ -4,7 +4,7 @@
 (function (TR) {
 'use strict';
 
-TR.VERSION = '2.1.0';
+TR.VERSION = '2.1.1';
 
 TR.config = Object.freeze({
   model: Object.freeze({

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Laserpulse zum Mond</title>
+	<link rel="stylesheet" href="../../shared/demo/applet.css"/>
+	<link rel="stylesheet" href="../../shared/exo-kit/exo-kit.css"/>
+</head>
+<body>
+<div class="page">
+
+	<nav class="appnav">
+		<a href="../../index.html">← Alle Applets</a>
+		<a href="https://beltoforion.de/de/erdgeschichten/mond-auf-abwegen.php">Artikel auf beltoforion.de</a>
+	</nav>
+
+	<h1>Laserpulse zum Mond</h1>
+	<p>Erde und Mond im richtigen Größenverhältnis und im richtigen Abstand: Zwischen beide passen rund dreißig
+	   Erdkugeln. Von einer Station auf der Erde läuft ein kurzer grüner Laserpuls zum Mond, wird dort von einem
+	   Retroreflektor zurückgeworfen und kommt genau dort wieder an, wo er gestartet ist. Er bewegt sich in
+	   Echtzeit, also so schnell, wie Licht diese Strecke tatsächlich zurücklegt: gut 1,25 Sekunden für den
+	   Hinweg, rund 2,5 Sekunden für Hin- und Rückweg. Oben links läuft seine Laufzeit mit. Es ist immer nur
+	   ein Puls unterwegs; kurz nach seiner Rückkehr startet der nächste.</p>
+
+	<p>Oben rechts wird gezählt, wie bei den ersten Messungen nach Apollo 11: Der Empfänger zählt die
+	   zurückkehrenden Photonen in kurzen Zeitfenstern um die erwartete Ankunftszeit. Gestreutes Sonnenlicht
+	   füllt alle Fenster zufällig, das Echo des Reflektors nur das mittlere. Ein einzelner Puls sagt wenig; mit
+	   jedem weiteren ragt der mittlere Balken deutlicher heraus. Vorbild ist Abbildung 7-15 im
+	   <a href="https://ntrs.nasa.gov/citations/19700000726">Apollo 11 Preliminary Science Report</a>
+	   (NASA SP-214, 1969, S. 172).</p>
+
+	<div id="applet"></div>
+
+	<p class="hint">Aus der Laufzeit ergibt sich der Abstand: Licht legt in einer Sekunde 299 792 km zurück. Wer die
+	   Laufzeit auf Bruchteile einer milliardstel Sekunde genau misst, kennt den Abstand des Mondes auf Millimeter.</p>
+
+	<p class="hint">Maßstäblich sind die Größe von Erde und Mond, ihr Abstand (gezeigt ist der mittlere Abstand
+	   der Mittelpunkte von 384 400 km) und die Geschwindigkeit der Pulse. Nicht maßstäblich ist die Länge des Pulses: Ein
+	   echter Puls dauert weniger als eine milliardstel Sekunde und ist nur wenige Zentimeter lang. Echte
+	   Stationen senden außerdem 10 bis 20 Pulse je Sekunde, es sind also viele zugleich unterwegs. Dass der Puls
+	   auf seinem Weg dunkler wird, deutet an, dass unterwegs fast alles Licht verloren geht: Der Strahl weitet
+	   sich auf, und nur ein winziger Bruchteil trifft den Reflektor und später wieder das Teleskop. Der Weg des
+	   Lichts ist von Oberfläche zu Oberfläche gerechnet, auf der Linie der Mittelpunkte.</p>
+
+	<script src="../../shared/exo-kit/js/kit.js"></script>
+	<script src="../../shared/exo-kit/js/frame-loop.js"></script>
+	<script src="../../shared/exo-kit/js/sprites.js"></script>
+	<script src="../../shared/exo-kit/js/scrub-input.js"></script>
+	<script src="../../shared/exo-kit/js/draw.js"></script>
+	<script src="../../shared/exo-kit/js/chart.js"></script>
+	<script src="../../shared/exo-kit/js/observatory.js"></script>
+	<script src="../../shared/exo-kit/js/shell.js"></script>
+	<script src="js/config.js"></script>
+	<script src="js/texts.js"></script>
+	<script src="js/pulse-train.js"></script>
+	<script src="js/echo-histogram.js"></script>
+	<script src="js/scene-view.js"></script>
+	<script src="js/app.js"></script>
+	<script>
+	var applet = LunarLaserRanging.mount(document.getElementById('applet'), { lang: 'de' });
+	</script>
+
+</div>
+</body>
+</html>

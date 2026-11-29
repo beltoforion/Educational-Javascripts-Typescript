@@ -16,16 +16,18 @@ Kit.colors = Object.freeze({
 });
 
 // Schrift der Beschriftung. scale = Bildschirmpixel je logischem Pixel; wird die Zeichenfläche verkleinert,
-// wächst die logische Schriftgröße, damit die Schrift auf dem Schirm nicht unter 11 Pixel fällt.
-Kit.labelFont = function (scale) {
-  const size = Math.min(20, Math.max(15, 11 / scale));
-  return size.toFixed(1) + 'px "DejaVu Sans", "Segoe UI", system-ui, Arial, sans-serif';
+// wächst die logische Schriftgröße, damit die Schrift auf dem Schirm nicht unter least Pixel fällt.
+// size: Schriftgröße in logischen Pixeln bei unverkleinerter Zeichenfläche (üblich 15, mindestens 11 auf dem Schirm).
+Kit.labelFont = function (scale, size, least) {
+  const base = size || 15, lowest = least || 11;
+  const fitted = Math.min(base + 5, Math.max(base, lowest / scale));
+  return fitted.toFixed(1) + 'px "DejaVu Sans", "Segoe UI", system-ui, Arial, sans-serif';
 };
 
 // Texte, die in jedem Applet gleich lauten
 const TEXTS = {
-  de: { pause: 'Anhalten', resume: 'Weiter', time: 'Zeit', brightness: 'Helligkeit' },
-  en: { pause: 'Pause', resume: 'Resume', time: 'Time', brightness: 'Brightness' },
+  de: { pause: 'Anhalten', resume: 'Weiter', time: 'Zeit', brightness: 'Helligkeit', fullscreen: 'Vollbild', exitFullscreen: 'Vollbild verlassen' },
+  en: { pause: 'Pause', resume: 'Resume', time: 'Time', brightness: 'Brightness', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen' },
 };
 
 // Die gemeinsamen Texte einer Sprache, ergänzt um die eigenen des Applets: own = { de: {…}, en: {…} }

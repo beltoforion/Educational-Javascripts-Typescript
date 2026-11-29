@@ -163,6 +163,11 @@
 			text: { de: 'Die analytische Lösung der Schwingungsgleichung für wählbare Anfangswerte, Eigenfrequenz und Dämpfung.',
 				en: 'The analytic solution of the oscillator equation for a choice of initial values, natural frequency and damping.' },
 			article: { de: 'de/harmonischer_oszillator', en: 'en/harmonic_oscillator' } },
+		{ id: 'lunar-laser-ranging', page: 'applets/lunar-laser-ranging/index.html',
+			title: { de: 'Laserpulse zum Mond', en: 'Laser Pulses to the Moon' },
+			text: { de: 'Erde und Mond maßstäblich, dazwischen grüne Laserpulse in Echtzeit: gut 1,25 Sekunden zum Mond, rund 2,5 Sekunden hin und zurück.',
+				en: 'Earth and Moon to scale, with green laser pulses in real time between them: a little over 1.25 seconds to the Moon, about 2.5 seconds there and back.' },
+			article: { de: 'de/erdgeschichten/mond-auf-abwegen.php', en: null } },
 		{ id: 'magnetic-pendulum', page: 'applets/magnetic-pendulum/index.html',
 			title: { de: 'Magnetisches Pendel', en: 'Magnetic Pendulum' },
 			text: { de: 'Jeder Bildpunkt ist ein eigenes Pendel. Die Farbe zeigt, über welchem Magneten es zur Ruhe kommt; es entsteht das Fraktal der Einzugsgebiete.',
@@ -176,11 +181,26 @@
 			title: { de: 'Wie eine planetare Scheibe entsteht', en: 'How a Planetary Disk Forms' },
 			text: { de: 'Eine Wolke mit zufälligen Wirbeln stürzt auf ihren Protostern. Stöße gleichen die Bahnen an, bis alles in einer Ebene kreist; dort verschmelzen Teilchen zu Protoplaneten.',
 				en: 'A cloud of random eddies falls onto its protostar. Collisions even out the orbits until everything circles in one plane, where particles merge into protoplanets.' } },
+		{ id: 'retroreflector', page: 'applets/retroreflector/index.html',
+			title: { de: 'Retroreflektor', en: 'Retroreflector' },
+			text: { de: 'Ein Retroreflektor wirft Licht dorthin zurück, woher es kommt, gleichgültig, wie er steht. Im Vergleich mit einem ebenen Spiegel, mit Strahlverfolgung und einem Regler für die Neigung.',
+				en: 'A retroreflector sends light back to where it came from, whatever its orientation. Compared with a flat mirror, with ray tracing and a slider for the tilt.' },
+			article: { de: 'de/erdgeschichten/mond-auf-abwegen.php', en: null } },
 		{ id: 'simulated-evolution', page: 'applets/simulated-evolution/index.html',
 			title: { de: 'Simulierte Evolution', en: 'Simulated Evolution' },
 			text: { de: 'Mikroben suchen Nahrung und vererben ihre Bewegungsmuster mit kleinen Änderungen. Über viele Generationen passen sie sich an die Verteilung der Nahrung an.',
 				en: 'Microbes search for food and pass on their movement patterns with small changes. Over many generations they adapt to the way the food is distributed.' },
 			article: { de: 'de/simulierte-evolution', en: 'en/simulated-evolution' } },
+		{ id: 'tidal-acceleration', page: 'applets/tidal-acceleration/index.html',
+			title: { de: 'Gezeiten durch freien Fall', en: 'Tides from Free Fall' },
+			text: { de: 'Gezeiten brauchen keine Drehung, nur freien Fall: Fallen Erde und Mond aufeinander zu oder umkreisen einander, bleibt relativ zur Erde nur der Unterschied der Mondanziehung.',
+				en: 'Tides need no rotation, only free fall: when Earth and Moon fall toward each other or orbit each other, all that is left relative to Earth is the difference in the Moon\'s pull.' },
+			article: { de: null, en: null } },
+		{ id: 'tidal-friction', page: 'applets/tidal-friction/index.html',
+			title: { de: 'Gezeitenreibung', en: 'Tidal Friction' },
+			text: { de: 'Die Erde als Netz aus Massepunkten mit Federn und Dämpfern: Ihre Drehung schleppt den Flutberg vor den Mond. Das bremst die Erde und schiebt den Mond auf eine weitere Bahn.',
+				en: 'Earth as a mesh of point masses with springs and dampers: its rotation drags the tidal bulge ahead of the Moon. That slows Earth down and pushes the Moon into a wider orbit.' },
+			article: { de: 'de/gezeiten/gezeiten_applet.php', en: 'en/tides/simulation.php' } },
 		{ id: 'tides', page: 'applets/tides/index.html',
 			title: { de: 'Gezeiten', en: 'Tides' },
 			text: { de: 'Die Gezeitenkräfte von Mond und Sonne auf die Erde, bei Springtide und Nipptide.',
@@ -249,7 +269,7 @@
 		h.appendChild(link('', item.page, item.title[lang]));
 		var links = el('div', 'card-links');
 		links.appendChild(link('go', item.page, tx.demo));
-		if (item.article) links.appendChild(link('', SITE + item.article[lang], tx.article, true));
+		if (item.article && item.article[lang]) links.appendChild(link('', SITE + item.article[lang], tx.article, true));
 		if (item.current) links.appendChild(link('', item.current, tx.current));
 		body.append(h, el('p', '', item.text[lang]), links);
 		li.appendChild(body);
