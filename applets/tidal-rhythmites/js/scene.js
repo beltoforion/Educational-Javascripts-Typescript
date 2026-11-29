@@ -38,6 +38,15 @@
     }
   }
 
+  function arrow(ctx, ax, ay, bx, by, color) {
+    const angle = Math.atan2(by - ay, bx - ax);
+    const head = Math.min(6, Math.hypot(bx - ax, by - ay) * 0.38);
+    ctx.lineCap = 'round';
+    path(ctx, [[ax, ay], [bx, by]], null, color, 2);
+    path(ctx, [[bx - head * Math.cos(angle - 0.5), by - head * Math.sin(angle - 0.5)], [bx, by],
+      [bx - head * Math.cos(angle + 0.5), by - head * Math.sin(angle + 0.5)]], null, color, 2);
+  }
+
   // Both canvases use CSS pixels for drawing, including on high-DPI displays.
   R.sizeCanvas = function (canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -57,7 +66,20 @@
     const context = canvas.getContext('2d');
     const textures = { mud: grainPattern(context, 71, true), sand: grainPattern(context, 48, false) };
     const random = randomGenerator(192);
-    const flecks = Array.from({ length: 185 }, () => [random(), random(), random(), random()]);
+    const glints = Array.from({ length: 125 }, () => [random(), random(), random(), random()]);
+    const grains = [];
+    const columns = 20, rows = 9;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
+        for (const material of ['sand', 'mud']) {
+          grains.push({
+            material, u: (col + random()) / columns, z: (row + random()) / rows,
+            phase: random(), size: random()
+          });
+        }
+      }
+    }
+    grains.sort((a, b) => b.z - a.z);
     const sampleCount = 80;
 
     return function drawScene(state) {
@@ -98,6 +120,7 @@
         { material: 'mud', direction: 0, thickness: 0.27, old: true },
       ];
       const layers = substrate.concat(R.model.depositsAt(state.time));
+      const sandTransport = state.material === 'sand';
 
       let depth = 0;
       // Relief changes gradually with accumulated thickness, keeping thin drapes conformable.
@@ -111,9 +134,12 @@
         const base = (x, z) => front(x, z, boundary(x, z, depth));
         const near = curve(0, 1, x => top(x, 0)).concat(curve(1, 0, x => base(x, 0)));
         const side = curve(0, 1, z => top(1, z), 24).concat(curve(1, 0, z => base(1, z), 24));
+        const forming = !layer.old && index === layers.length - 1 && layer.material === state.material;
         const sandColor = layer.old ? '#c5aa7c' : (layer.direction > 0 ? '#dfbc83' : '#d5ae72');
         const mudColor = layer.old ? '#888677' : '#85877a';
-        path(ctx, near, sandy ? sandColor : mudColor);
+        const layerColor = sandy ? sandColor : mudColor;
+        const freshColor = sandy ? '#edb15f' : '#626e65';
+        path(ctx, near, forming ? freshColor : layerColor);
         ctx.save();
         ctx.clip();
         ctx.fillStyle = textures[layer.material];
@@ -157,7 +183,7 @@
       const bed = (x, z) => front(x, z, boundary(x, z, depth));
       const topBed = curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24),
         curve(1, 0, x => bed(x, 1)), curve(1, 0, z => bed(0, z), 24));
-      path(ctx, topBed, state.material === 'sand' ? '#c7b88d' : '#9eaa99');
+      path(ctx, topBed, sandTransport ? '#d9be84' : '#95a49b');
       ctx.save();
       ctx.clip();
       const drift = 0.014 * (1 - Math.cos(state.time * 2 * Math.PI));
@@ -172,33 +198,57 @@
       const surface = (x, z) => front(x, z, surfaceY + 1.25 * Math.sin(17 * x + z * 3 - state.time * 14) + 0.75 * Math.sin(39 * x + 4 * z + state.time * 8));
       const nearWater = curve(0, 1, x => surface(x, 0)).concat(curve(1, 0, x => bed(x, 0)));
       const sideWater = curve(0, 1, z => surface(1, z), 24).concat(curve(1, 0, z => bed(1, z), 24));
-      path(ctx, nearWater, tint(surfaceY, bottom - depth * unit, '#58b3afbb', '#4a9188a8'), '#438f8d66', 0.9);
-      path(ctx, sideWater, '#427f79ad', '#468b8466', 0.8);
-
-      // Sand saltates near the bed. Fine particles settle vertically near slack water.
-      const sandy = state.material === 'sand';
-      const travel = (1 - Math.cos(state.time * 2 * Math.PI)) * 0.20;
+      const topWater = curve(0, 1, x => surface(x, 0)).concat(curve(0, 1, z => surface(1, z), 24),
+        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
+      const waterOutline = curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24),
+        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
+      const travel = (1 + state.level) * 0.20;
+      // Fines settle fastest at slack water. Use model time so seeking reproduces each trajectory.
+      const settling = state.time + 0.8 * Math.sin(4 * Math.PI * state.time) / (4 * Math.PI);
+      const grainScale = Math.max(0.78, Math.min(1.25, w / 620));
       ctx.save();
-      path(ctx, nearWater, null, 'transparent');
-      ctx.closePath();
+      path(ctx, waterOutline, tint(surfaceY + dy, bottom - depth * unit, '#9bcfc3c9', '#88c2b67a'));
       ctx.clip();
-      for (const [u, v, r, f] of flecks) {
-        const x = (u + travel) % 1, b = bed(x, 0)[1], s = surface(x, 0)[1];
-        const above = sandy ? 1 + (1 - Math.cos((x * 32 + f * 4) * Math.PI)) * (2 + v * 6) : (1 - (v + state.time * 4) % 1) * (b - s);
-        const y = b - above;
-        ctx.fillStyle = sandy ? 'rgba(137,100,53,.66)' : 'rgba(79,91,76,.69)';
+      for (const { material, u, z, phase, size } of grains) {
+        const sand = material === 'sand';
+        const x = (u + travel * (sand ? 0.65 : 1) * (0.85 + 0.3 * size)) % 1;
+        const [px, floorY] = bed(x, z);
+        const waterDepth = floorY - surface(x, z)[1];
+        const radius = grainScale * (1 - 0.25 * z) * (sand ? 1.7 + size : 1.15 + size * 0.85);
+        let lift;
+        if (sand) {
+          const hop = Math.abs(Math.sin(Math.PI * (phase + travel * 22)));
+          lift = radius * 0.6 + Math.abs(state.flow) * hop * Math.min(unit * (0.3 + size), waterDepth * 0.18);
+        } else {
+          lift = waterDepth * (1 - (phase + settling * (0.8 + 0.4 * size)) % 1);
+        }
+        const moving = sand === sandTransport;
+        ctx.globalAlpha = (1 - 0.23 * z) * (moving ? 1 : 0.75);
+        const py = floorY - lift;
+        if (!sand && !sandTransport) {
+          const tail = Math.min(radius * (2 + size), waterDepth - lift);
+          path(ctx, [[px, py - tail], [px, py]], null, '#47675e99', radius);
+        }
         ctx.beginPath();
-        ctx.ellipse(left + length * x, y, 0.65 + r * 0.75, 0.5 + r * 0.46, 0, 0, Math.PI * 2);
+        ctx.ellipse(px, py, radius, radius * (sand ? 0.66 : 0.85), 0, 0, Math.PI * 2);
+        const sandInk = sandTransport ? '#ffd28a' : '#b8ab86';
+        ctx.fillStyle = sand ? sandInk : '#2f4741';
         ctx.fill();
+        if (sand) {
+          ctx.strokeStyle = '#73502e';
+          ctx.lineWidth = 0.9 * grainScale;
+          ctx.stroke();
+        }
       }
       ctx.restore();
 
-      const topWater = curve(0, 1, x => surface(x, 0)).concat(curve(0, 1, z => surface(1, z), 24),
-        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
-      path(ctx, topWater, tint(surfaceY + dy, surfaceY + tilt, '#b2d8c9e6', '#81c4bbea'), '#559b9199', 1);
+      // Glaze the visible faces after the grains so even the far side reads as submerged.
+      path(ctx, nearWater, tint(surfaceY, bottom - depth * unit, '#58b3af40', '#4a918838'), '#438f8d66', 0.9);
+      path(ctx, sideWater, '#427f794f', '#468b8466', 0.8);
+      path(ctx, topWater, tint(surfaceY + dy, surfaceY + tilt, '#c6e7d855', '#81c4bb40'), '#559b9199', 1);
       ctx.save();
       ctx.clip();
-      for (const [u, z, r, f] of flecks) {
+      for (const [u, z, r, f] of glints) {
         const x = (u + travel * 0.5) % 1;
         const [px, py] = surface(x, z);
         const span = (3 + r * 16) * w / 740;
@@ -209,20 +259,27 @@
         ctx.lineWidth = 0.7 + r * 0.8;
         ctx.stroke();
       }
-      if (Math.abs(state.current) >= R.model.transportThreshold) {
+      if (sandTransport) {
         for (const [cx, z] of [[0.20, 0.3], [0.52, 0.65], [0.81, 0.38]]) {
           const dir = Math.sign(state.flow), span = 0.08 * Math.abs(state.flow);
           const [ax, ay] = surface(cx - dir * span, z), [bx, by] = surface(cx + dir * span, z);
-          const angle = Math.atan2(by - ay, bx - ax);
-          ctx.lineCap = 'round';
-          path(ctx, [[ax, ay], [bx, by]], null, '#26786f', 2.0);
-          path(ctx, [[bx - 6 * Math.cos(angle - 0.45), by - 6 * Math.sin(angle - 0.45)], [bx, by],
-            [bx - 6 * Math.cos(angle + 0.45), by - 6 * Math.sin(angle + 0.45)]], null, '#26786f', 2);
+          arrow(ctx, ax, ay, bx, by, '#216a61');
         }
       }
       ctx.restore();
+      if (!sandTransport) {
+        ctx.save();
+        for (const [x, z] of [[0.18, 0.28], [0.50, 0.72], [0.82, 0.4]]) {
+          const [px, floorY] = bed(x, z);
+          const column = floorY - surface(x, z)[1];
+          const tip = floorY - column * 0.18;
+          arrow(ctx, px, tip - Math.min(column * 0.57, 24), px, tip, '#37564d');
+        }
+        ctx.restore();
+      }
       path(ctx, curve(0, 1, x => surface(x, 0)), null, '#e7f7e7bd', 1.3);
-      path(ctx, curve(0, 1, x => bed(x, 0)), null, '#546a4d9c', 1);
+      const edge = sandTransport ? '#94632d' : '#46584e';
+      path(ctx, curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24)), null, edge, 1.4);
 
       // Bracket the actual deposits between the last two completed low waters.
       const completed = Math.floor(state.time);

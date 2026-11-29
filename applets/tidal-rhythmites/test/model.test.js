@@ -36,6 +36,21 @@ test('slack water makes one continuous mud drape across the cycle boundary', () 
   }
 });
 
+test('the highlighted phase stays within the displayed cycle, including both ends of the low-water interval', () => {
+  for (let cycle = 0; cycle < cycles; cycle++) {
+    for (const [fraction, start, end] of [
+      [0, 0, slackWidth], [0.25, slackWidth, 0.5 - slackWidth],
+      [0.5, 0.5 - slackWidth, 0.5 + slackWidth], [0.75, 0.5 + slackWidth, 1 - slackWidth],
+      [0.99, 1 - slackWidth, 1]
+    ]) {
+      const state = stateAt(cycle + fraction);
+      near(state.phaseStart, start);
+      near(state.phaseEnd, end);
+    }
+  }
+  near(stateAt(cycles).phaseEnd, 1);
+});
+
 test('rewinding restores the same profile and every tide adds two opposed sand beds', () => {
   assert.deepEqual(depositsAt(0), []);
   const sample = depositsAt(0.25);

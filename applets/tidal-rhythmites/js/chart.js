@@ -1,20 +1,32 @@
 (function (R) {
   'use strict';
 
-  const left = 30, right = 12;
+  const left = 42, right = 49;
   R.chartFraction = (x, width) => Math.max(0, Math.min(1, (x - left) / (width - left - right)));
 
-  R.drawChart = function (canvas, state, formatHours) {
+  R.drawChart = function (canvas, state, format, phaseLabel) {
     const { ctx, w, h } = R.sizeCanvas(canvas);
     if (!w || !h) return;
-    const top = 13, bottom = h - 25, span = w - left - right;
+    const top = 26, bottom = h - 25, span = w - left - right;
     const x = f => left + span * f;
     const y = value => top + (bottom - top) * (1 - value) / 2;
     ctx.textBaseline = 'middle';
-    ctx.textAlign = 'right';
+    const start = x(state.phaseStart), end = x(state.phaseEnd);
+    const sand = state.material === 'sand';
+    ctx.fillStyle = sand ? '#f5ecda' : '#e2e9e2';
+    ctx.fillRect(start, top, end - start, bottom - top);
+    ctx.fillStyle = sand ? '#805c2b' : '#46594e';
+    ctx.fillRect(start, top - 2, end - start, 2);
+    ctx.textAlign = 'center';
+    const halfLabel = ctx.measureText(phaseLabel).width / 2;
+    ctx.fillText(phaseLabel, Math.max(left + halfLabel, Math.min(x(1) - halfLabel, (start + end) / 2)), top - 11);
     for (const value of [-1, 0, 1]) {
-      ctx.fillStyle = '#637370';
-      ctx.fillText(['−1', '0', '+1'][value + 1], left - 8, y(value));
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#226962';
+      ctx.fillText(format.format(value * R.model.peakLevel) + ' m', left - 5, y(value));
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#934c30';
+      ctx.fillText(format.format(value * R.model.peakCurrent) + ' m/s', x(1) + 5, y(value));
       ctx.strokeStyle = value === 0 ? '#bdc6be' : '#dce1d8';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -32,8 +44,10 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#637370';
-      ctx.textAlign = step === 0 ? 'left' : (step === 4 ? 'right' : 'center');
-      ctx.fillText(formatHours(f * R.model.periodHours) + ' h', x(f), bottom + 16);
+      ctx.textAlign = 'center';
+      if (w >= 300 || step % 2 === 0) {
+        ctx.fillText(format.format((state.cycle + f) * R.model.periodHours) + ' h', x(f), bottom + 16);
+      }
     }
 
     function trace(fn, color, dashed) {

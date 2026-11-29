@@ -4,6 +4,7 @@
 
   const periodHours = 12.4206;
   const cycles = 3;
+  const peakLevel = 1.5;
   const peakCurrent = 0.8;
   const transportThreshold = 0.28;
   const slackWidth = Math.asin(transportThreshold / peakCurrent) / (2 * Math.PI);
@@ -39,7 +40,10 @@
     const flow = Math.sin(angle);
     const bed = beds.find(b => time < b.end) || beds[beds.length - 1];
     const phase = bed.material === 'sand' ? (bed.direction > 0 ? 'flood' : 'ebb') : (level > 0 ? 'high' : 'low');
-    return { time, cycle, fraction, level, flow, waterMetres: level * 1.5, current: flow * peakCurrent, phase, material: bed.material };
+    const phaseStart = Math.max(0, bed.start - cycle);
+    const phaseEnd = Math.min(1, bed.end - cycle);
+    return { time, cycle, fraction, level, flow, waterMetres: level * peakLevel, current: flow * peakCurrent,
+      phase, material: bed.material, phaseStart, phaseEnd };
   }
 
   function depositsAt(time) {
@@ -56,5 +60,5 @@
     return layers;
   }
 
-  R.model = { periodHours, cycles, peakCurrent, transportThreshold, slackWidth, clampTime, stateAt, depositsAt };
+  R.model = { periodHours, cycles, peakLevel, peakCurrent, transportThreshold, slackWidth, clampTime, stateAt, depositsAt };
 })(globalThis.TidalRhythmites = globalThis.TidalRhythmites || {});

@@ -4,16 +4,16 @@
   const words = {
     de: {
       section: 'Sedimentquerschnitt', sand: 'Sand', mud: 'Schlamm', sea: 'Seewärts', land: 'Landwärts',
-      older: 'Ältere Lagen', play: 'Abspielen', pause: 'Anhalten', reset: 'Zum Anfang', speed: 'Wiedergabegeschwindigkeit',
+      older: 'Ältere Lagen', play: 'Abspielen', pause: 'Pause', reset: 'Zum Anfang', speed: 'Wiedergabegeschwindigkeit', pace: 'Tempo',
       time: 'Modellzeit', cycle: 'Zyklus', chart: 'Gezeitenzyklus', level: 'Wasserstand', flow: 'Strömung',
-      tideLabel: '1 Tide', relative: 'Kurven auf den jeweiligen Höchstwert normiert', phases: 'Phasen erkunden', info: 'Zum Modell', close: 'Schließen',
+      tideLabel: '1 Tide', chooseTime: 'Zeitpunkt im Diagramm wählen', phases: 'Phasen erkunden', info: 'Zum Modell', close: 'Schließen',
       low: 'Niedrigwasser', flood: 'Flutstrom', high: 'Hochwasser', ebb: 'Ebbstrom',
-      lowHint: 'Stillwasser', floodHint: 'Landwärts', highHint: 'Stillwasser', ebbHint: 'Seewärts',
-      depositing: 'Aktuelle Ablagerung', sandName: 'Schräg geschichteter Sand', mudName: 'Fein laminierter Schlamm',
-      floodNote: 'Rippel wandern landwärts. Auf ihrer Leeseite lagert sich Sand in geneigten Lamellen ab.',
-      ebbNote: 'Rippel wandern seewärts. Die neuen Sandlamellen fallen in die entgegengesetzte Richtung ein.',
-      lowNote: 'Um Niedrigwasser kommt die Strömung zur Ruhe. Feiner Schlamm sinkt ab und überzieht die Rippel.',
-      highNote: 'Um Hochwasser kehrt die Strömung um. Feiner Schlamm setzt sich als dünne Lage auf dem Sand ab.',
+      lowHint: 'Schlamm sinkt', floodHint: 'Sand landwärts', highHint: 'Schlamm sinkt', ebbHint: 'Sand seewärts',
+      depositing: 'Ablagerung bei', floodTitle: 'Sand wandert landwärts', ebbTitle: 'Sand wandert seewärts', mudTitle: 'Schlamm setzt sich ab',
+      floodNote: 'Sandkörner springen über den Boden. Hinter den Rippelkämmen wachsen zum Land geneigte Sandlagen.',
+      ebbNote: 'Die Strömung trägt Sand zurück zum Meer. Die neuen Sandlagen sind entgegengesetzt zur Flutlage geneigt.',
+      lowNote: 'Bei niedrigem Wasserstand kommt die Strömung zur Ruhe. Feine Schlammpartikel sinken auf die Sandrippel.',
+      highNote: 'Bei hohem Wasserstand kommt die Strömung zur Ruhe. Feiner Schlamm bedeckt den Sand des Flutstroms mit einer dünnen Lage.',
       sceneAlt: 'Wasserkörper über einem aufgeschnittenen Sedimentprofil. Ältere Lagen liegen unten.',
       chartAlt: 'Wasserstand und Strömung über einen Zyklus. Die Markierungen zeigen den gewählten Zeitpunkt.',
       infoTitle: 'Wie das Modell funktioniert',
@@ -24,12 +24,12 @@
     },
     en: {
       section: 'Sediment cross-section', sand: 'Sand', mud: 'Mud', sea: 'Seaward', land: 'Landward',
-      older: 'Older beds', play: 'Play', pause: 'Pause', reset: 'Back to start', speed: 'Playback speed',
+      older: 'Older beds', play: 'Play', pause: 'Pause', reset: 'Back to start', speed: 'Playback speed', pace: 'Speed',
       time: 'Model time', cycle: 'Cycle', chart: 'Tidal cycle', level: 'Water level', flow: 'Current',
-      tideLabel: '1 tide', relative: 'Curves scaled to their respective peak values', phases: 'Explore the phases', info: 'About the model', close: 'Close',
+      tideLabel: '1 tide', chooseTime: 'Select a time on the chart', phases: 'Explore the phases', info: 'About the model', close: 'Close',
       low: 'Low tide', flood: 'Flood current', high: 'High tide', ebb: 'Ebb current',
-      lowHint: 'Slack water', floodHint: 'Landward', highHint: 'Slack water', ebbHint: 'Seaward',
-      depositing: 'Current deposit', sandName: 'Cross-laminated sand', mudName: 'Finely laminated mud',
+      lowHint: 'Mud settles', floodHint: 'Sand landward', highHint: 'Mud settles', ebbHint: 'Sand seaward',
+      depositing: 'Deposit at', floodTitle: 'Sand moves landward', ebbTitle: 'Sand moves seaward', mudTitle: 'Mud settles',
       floodNote: 'Ripples migrate landward. Sand collects on their lee sides in inclined laminae.',
       ebbNote: 'Ripples migrate seaward. The new sand laminae dip in the opposite direction.',
       lowNote: 'The current slows around low tide. Fine mud settles out and drapes the ripples.',
@@ -53,10 +53,6 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     chevron: '<path d="m7 10 5 5 5-5"/>',
-    low: '<path d="M3 18q3-2 6 0t6 0 6 0M12 3v9m-4-4 4 4 4-4"/>',
-    high: '<path d="M3 8q3-2 6 0t6 0 6 0M12 21v-9m-4 4 4-4 4 4"/>',
-    flood: '<path d="M3 18q3-2 6 0t6 0 6 0M4 13l13-8m-6-1 7 .2-1.9 6.8"/>',
-    ebb: '<path d="M3 18q3-2 6 0t6 0 6 0M20 4 7 12m6 1-7-.2 1.9-6.8"/>',
   };
   const phases = ['low', 'flood', 'high', 'ebb'];
   function icon(key) {
@@ -84,31 +80,30 @@
           <div class="transport">
             <button class="play" type="button"></button>
             <button class="reset" type="button" title="${t.reset}" aria-label="${t.reset}">${icon('reset')}</button>
+            <label class="speed"><span>${t.pace}</span><select title="${t.speed}" aria-label="${t.speed}"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>${icon('chevron')}</label>
             <label class="timeline"><span>${t.time}<b class="time-value"></b></span>
               <input type="range" min="0" max="${model.cycles}" step="0.0001" aria-label="${t.time}">
             </label>
-            <label class="speed"><select title="${t.speed}" aria-label="${t.speed}"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>${icon('chevron')}</label>
           </div>
+          <section class="phase-section" aria-labelledby="phase-heading">
+            <div class="phase-head"><h2 id="phase-heading">${t.phases}</h2></div>
+            <div class="phase-grid">${phases.map(key => `<button class="phase" type="button" data-phase="${key}"><span><b>${t[key]}</b><small>${t[key + 'Hint']}</small></span></button>`).join('')}</div>
+          </section>
         </section>
         <section class="panel analysis">
-          <header class="panel-head"><h2>${icon('chart')}${t.chart}</h2><span class="cycle"></span></header>
-          <div class="plot">
-            <div class="plot-key"><span><i></i>${t.level}</span><span><i></i>${t.flow}</span></div>
-            <canvas class="chart" role="img" title="${t.relative}" aria-label="${t.chartAlt} ${t.relative}."></canvas>
-            <div class="plot-note">${t.relative}</div>
-            <div class="readings"><div><span>${t.level}</span><b class="level"></b> <small>m</small></div><div><span>${t.flow}</span><b class="flow"></b> <small>m/s</small></div></div>
-          </div>
           <div class="deposit">
-            <div class="section-label">${t.depositing}</div>
+            <div class="deposit-head"><div class="section-label"></div><button class="info" type="button">${icon('info')}${t.info}</button></div>
             <div class="deposit-title"><i class="deposit-chip"></i><h3></h3></div>
             <p></p>
           </div>
+          <header class="panel-head"><h2>${icon('chart')}${t.chart}</h2><span class="cycle"></span></header>
+          <div class="plot">
+            <div class="readings"><div><span>${t.level}</span><b class="level"></b> <small>m</small></div><div><span>${t.flow}</span><b class="flow"></b> <small>m/s</small></div></div>
+            <canvas class="chart" role="slider" tabindex="0" aria-label="${t.chooseTime}" aria-description="${t.chartAlt}" aria-valuemin="0" aria-valuemax="${model.cycles * model.periodHours}"></canvas>
+            <div class="plot-note">${t.chooseTime}</div>
+          </div>
         </section>
       </div>
-      <section class="phase-section">
-        <div class="phase-head"><h2>${t.phases}</h2><button class="info" type="button">${icon('info')}${t.info}</button></div>
-        <div class="phase-grid">${phases.map(key => `<button class="phase" type="button" data-phase="${key}"><span class="phase-icon">${icon(key)}</span><span><b>${t[key]}</b><small>${t[key + 'Hint']}</small></span></button>`).join('')}</div>
-      </section>
       <dialog><div class="dialog-head"><h2>${t.infoTitle}</h2><button class="dismiss" type="button" aria-label="${t.close}">${icon('close')}</button></div>
         <p>${t.info1}</p><p>${t.info2}</p><p>${t.info3}</p>
         <p class="sources"><a href="https://commons.wikimedia.org/wiki/File:Tidal_Rhythmites.jpg" target="_blank" rel="noopener">${t.source}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a><br><a href="https://tidesandcurrents.noaa.gov/about_harmonic_constituents" target="_blank" rel="noopener">${t.tideSource}</a></p>
@@ -122,7 +117,7 @@
     const get = selector => app.querySelector(selector);
     const canvas = get('.scene'), chart = get('.chart'), slider = get('input'), play = get('.play'), speed = get('select');
     const cycle = get('.cycle'), timeValue = get('.time-value'), level = get('.level'), flow = get('.flow');
-    const chip = get('.deposit-chip'), bedName = get('.deposit h3'), note = get('.deposit p');
+    const depositLabel = get('.section-label'), chip = get('.deposit-chip'), bedName = get('.deposit h3'), note = get('.deposit p');
     const dialog = get('dialog'), buttons = Array.from(app.querySelectorAll('.phase'));
     dialog.setAttribute('aria-label', t.infoTitle);
     speed.options[0].text = hours.format(0.5) + '×';
@@ -139,10 +134,12 @@
     function render() {
       const state = model.stateAt(time);
       drawScene(state);
-      R.drawChart(chart, state, value => hours.format(value));
+      R.drawChart(chart, state, hours, t[state.phase]);
       cycle.textContent = t.cycle + ' ' + (state.cycle + 1) + ' / ' + model.cycles;
       const minutes = Math.round(time * model.periodHours * 60);
       timeValue.textContent = Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0') + ' min';
+      chart.setAttribute('aria-valuenow', (time * model.periodHours).toFixed(4));
+      chart.setAttribute('aria-valuetext', timeValue.textContent + ', ' + t[state.phase]);
       slider.value = time;
       slider.setAttribute('aria-valuetext', timeValue.textContent);
       slider.style.setProperty('--progress', time / model.cycles * 100 + '%');
@@ -152,8 +149,9 @@
       if (previousPhase !== state.phase) {
         previousPhase = state.phase;
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.phase === state.phase)));
+        depositLabel.textContent = t.depositing + ' ' + (lang === 'en' ? t[state.phase].toLowerCase() : t[state.phase]);
         chip.className = 'deposit-chip ' + state.material + '-key';
-        bedName.textContent = state.material === 'sand' ? t.sandName : t.mudName;
+        bedName.textContent = state.material === 'sand' ? t[state.phase + 'Title'] : t.mudTitle;
         note.textContent = t[state.phase + 'Note'];
       }
     }
@@ -174,6 +172,17 @@
         seek(model.stateAt(time).cycle + i / 4);
       };
     });
+    // Give both time controls useful keyboard increments (ten minutes or one hour).
+    chart.onkeydown = slider.onkeydown = event => {
+      const steps = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10, PageUp: 60, PageDown: -60 };
+      let target = time + steps[event.key] / (60 * model.periodHours);
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = model.cycles;
+      if (!Number.isFinite(target)) return;
+      event.preventDefault();
+      setPaused(true);
+      seek(target);
+    };
     chart.onclick = event => {
       setPaused(true);
       const fraction = R.chartFraction(event.clientX - chart.getBoundingClientRect().left, chart.clientWidth);

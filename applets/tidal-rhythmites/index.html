@@ -245,7 +245,7 @@
 (function (host) {
   'use strict';
   const ExoKit = {};
-  const applet = { stylesheet: "/* Styles are installed inside each mounted applet's shadow root. */\n:host { display: block; min-width: 0; }\n.rhythmite {\n  --card: #fdfefa;\n  --ink: #203a34;\n  --quiet: #586a62;\n  --line: #d3d9ce;\n  --teal: #20685d;\n  color-scheme: light;\n  text-align: start;\n}\n.rhythmite, .rhythmite * { box-sizing: border-box; }\n.rhythmite { font: 16px/1.45 \"Open Sans\", sans-serif; color: var(--ink); container-type: inline-size; }\n.rhythmite button, .rhythmite select { font: inherit; color: inherit; cursor: pointer; }\n.rhythmite button, .rhythmite h2, .rhythmite h3 { font-family: \"Roboto Slab\", serif; }\n.rhythmite button:focus-visible, .rhythmite select:focus-visible, .rhythmite input:focus-visible, a:focus-visible {\n  outline: 3px solid #248f84; outline-offset: 3px;\n}\n.tr-icon { width: 21px; height: 21px; flex: none; }\n.workbench { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(305px, 1fr); gap: 18px; }\n.panel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }\n.panel-head { display: flex; align-items: center; justify-content: space-between; min-height: 54px; gap: 12px; padding: 11px 19px; border-bottom: 1px solid var(--line); }\n.rhythmite h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }\n.panel-head h2 { display: flex; align-items: center; gap: 9px; }\n.panel-head h2 .tr-icon { color: #3e6e5f; }\n.materials, .plot-key { display: flex; flex-wrap: wrap; gap: 13px; color: var(--quiet); font-size: 13px; }\n.materials span, .plot-key span { display: inline-flex; align-items: center; gap: 6px; }\n.materials i, .deposit-chip { display: inline-block; width: 18px; height: 12px; flex: none; border: 1px solid #796e5266; border-radius: 3px; }\n.sand-key { background: repeating-linear-gradient(135deg, transparent 0 4px, #8a694b99 4.5px 5.5px, transparent 6px 8px), #dfbc83; }\n.mud-key { background: repeating-linear-gradient(0deg, #85877a 0 2px, #50584e 2.5px 3.5px); }\n.specimen { display: flex; flex-direction: column; }\n.scene-wrap {\n  flex: 1; position: relative; min-height: clamp(285px, 23.8vw, 365px);\n  background-color: #ecf1e8;\n  background-image: radial-gradient(#a7b6a48c .65px, transparent .9px), linear-gradient(135deg, #f2f5ec, #e6eee4);\n  background-size: 12px 12px, auto;\n}\n.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }\n.orientation { pointer-events: none; position: absolute; z-index: 1; inset: 15px 21px auto; display: flex; justify-content: space-between; color: #536a5b; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; }\n.older { position: absolute; top: 90%; left: 12%; font-size: 12px; color: #526357; }\n.older::before { content: \"\"; position: absolute; left: -9px; bottom: 48%; width: 6px; height: clamp(22px, 2.75vw, 42px); border-left: 1px solid #728674; border-bottom: 1px solid #728674; }\n.transport { display: flex; align-items: center; gap: 9px; padding: 15px 18px; border-top: 1px solid var(--line); min-height: 72px; }\n.transport button, .speed select, .dismiss { display: inline-flex; align-items: center; justify-content: center; height: 38px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }\n.transport .play { background: var(--teal); border-color: var(--teal); color: white; padding: 0 13px 0 10px; gap: 5px; font-size: 14px; font-weight: 600; min-width: 102px; }\n.transport .play:hover { background: #18564c; }\n.play .tr-icon { width: 17px; height: 17px; }\n.reset, .dismiss { width: 38px; padding: 0; }\n.reset:hover, .speed select:hover, .dismiss:hover { background: #edf3e9; }\n.reset .tr-icon { width: 18px; height: 18px; }\n.timeline { flex: 1; min-width: 0; margin: 0 8px; }\n.timeline span { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--quiet); }\n.timeline b { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }\n.timeline input { display: block; width: 100%; margin: 0; height: 19px; appearance: none; background: transparent; cursor: pointer; accent-color: var(--teal); }\n.timeline input::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(to right, var(--teal) var(--progress), #d4dbcf var(--progress)); }\n.timeline input::-webkit-slider-thumb { appearance: none; height: 13px; width: 13px; border-radius: 50%; margin-top: -4.5px; background: var(--teal); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--teal); }\n.timeline input::-moz-range-track { height: 4px; background: #d4dbcf; border-radius: 9px; }\n.timeline input::-moz-range-progress { height: 4px; background: var(--teal); }\n.timeline input::-moz-range-thumb { height: 10px; width: 10px; border-radius: 50%; background: var(--teal); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--teal); }\n.speed { position: relative; }\n.speed select { appearance: none; padding: 0 24px 0 11px; font-weight: 600; font-size: 14px; min-width: 60px; }\n.speed svg { position: absolute; width: 13px; height: 13px; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; }\n.analysis { display: flex; flex-direction: column; }\n.cycle { color: #54675c; white-space: nowrap; font-size: 12px; line-height: 1.4; font-variant-numeric: tabular-nums; background: #edf2e9; padding: 3px 8px; border-radius: 5px; }\n.plot { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 15px 18px; }\n.plot-key { justify-content: flex-start; gap: 18px; }\n.plot-key i { width: 18px; height: 0; border-top: 2px solid #227c75; }\n.plot-key span + span i { border-top: 2px dashed #ab5b39; }\n.chart { display: block; width: 100%; height: clamp(110px, 9vw, 147px); margin: 4px 0 8px; cursor: crosshair; }\n.plot-note { font-size: 11px; color: var(--quiet); margin: -4px 0 8px; text-align: right; }\n.readings { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #dbe2d5; padding-top: 10px; }\n.readings div + div { border-left: 1px solid #dbe2d5; padding-left: 18px; }\n.readings span { display: block; color: var(--quiet); font-size: 12px; }\n.readings b { font-size: 21px; line-height: 1.35; font-weight: 550; font-variant-numeric: tabular-nums; }\n.readings small { color: var(--quiet); font-size: 12px; }\n.deposit { background: #f5f4e9; border-top: 1px solid #dedfcf; padding: 13px 19px 16px; }\n.section-label { color: #66705e; letter-spacing: .105em; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }\n.deposit-title { display: flex; align-items: center; gap: 8px; margin-top: 5px; }\n.deposit-title h3 { margin: 0; color: #3d4536; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }\n.deposit p { font-size: 14px; color: #566051; margin: 6px 0 0; line-height: 1.45; }\n.phase-section { margin-top: 23px; }\n.phase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }\n.phase-head h2 { font-size: 24px; }\n.info { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 13px !important; color: var(--quiet) !important; background: transparent; border: 0; }\n.info .tr-icon { width: 16px; height: 16px; }\n.phase-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }\n.phase { display: flex; align-items: center; gap: 12px; padding: 15px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 9px; }\n.phase:hover { border-color: #7f9d88; background: #f4f7ee; }\n.phase[aria-pressed=\"true\"] { background: #e7f0e7; border-color: var(--teal); box-shadow: inset 0 0 0 .5px var(--teal); }\n.phase-icon { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid #d5ddd1; border-radius: 50%; background: #eff2e9; color: #557263; }\n.phase[aria-pressed=\"true\"] .phase-icon { color: white; background: var(--teal); border-color: var(--teal); }\n.phase-icon svg { width: 23px; height: 23px; }\n.phase b, .phase small { display: block; }\n.phase b { font-size: 15px; font-weight: 600; }\n.phase small { color: var(--quiet); font-size: 13px; }\n.rhythmite dialog { max-width: min(510px, 90vw); max-height: 84dvh; padding: 24px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 75px #142e3230; }\n.rhythmite dialog::backdrop { background: #17372f50; }\n.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; }\n.dialog-head h2 { font-size: 26px; line-height: 1.15; }\n.rhythmite dialog p { color: var(--quiet); }\n.sources { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; margin-bottom: 0; }\n.sources a { color: var(--teal); }\n@container (max-width: 850px) {\n  .workbench { grid-template-columns: minmax(0, 1.6fr) minmax(265px, 1fr); gap: 12px; }\n  .panel-head { padding: 10px 13px; }\n  .transport { padding: 12px; }\n  .transport .play { min-width: 38px; padding: 0; }\n  .play span { display: none; }\n  .phase { gap: 8px; padding: 12px 9px; }\n  .phase-grid { gap: 8px; }\n}\n@container (max-width: 700px) {\n  .workbench { grid-template-columns: 1fr; }\n  .scene-wrap { min-height: clamp(225px, 50cqw, 320px); }\n  .analysis { display: grid; grid-template-columns: 1.1fr 1fr; }\n  .analysis .panel-head { grid-column: 1 / -1; }\n  .deposit { border-top: 0; border-left: 1px solid var(--line); align-content: center; }\n  .phase-grid { grid-template-columns: 1fr 1fr; }\n  .chart { height: 120px; }\n  .plot, .deposit { padding: 12px 14px; }\n  .phase-section { margin-top: 18px; }\n}\n@container (max-width: 470px) {\n  .analysis { display: flex; }\n  .deposit { border-left: 0; border-top: 1px solid var(--line); }\n  .orientation { inset: 10px 12px auto; }\n  .panel-head { min-height: 45px; }\n  .panel-head h2 { font-size: 15px; gap: 5px; }\n  .materials { font-size: 12px; gap: 8px; }\n  .materials i { width: 13px; }\n  .transport { padding: 10px; gap: 6px; min-height: 61px; }\n  .timeline { margin: 0 4px; }\n  .speed select { min-width: 50px; padding-left: 8px; }\n  .readings b { font-size: 19px; }\n  .phase b { font-size: 14px; }\n  .phase-icon { width: 32px; height: 32px; }\n}\n@container (max-width: 305px) {\n  .phase-grid { grid-template-columns: 1fr; }\n}\n" };
+  const applet = { stylesheet: "/* Styles are installed inside each mounted applet's shadow root. */\n:host { display: block; min-width: 0; }\n.rhythmite {\n  --card: #fdfefa;\n  --ink: #203a34;\n  --quiet: #586a62;\n  --line: #d3d9ce;\n  --teal: #20685d;\n  color-scheme: light;\n  text-align: start;\n}\n.rhythmite, .rhythmite * { box-sizing: border-box; }\n.rhythmite { font: 16px/1.45 \"Open Sans\", sans-serif; color: var(--ink); container-type: inline-size; }\n.rhythmite button, .rhythmite select { font: inherit; color: inherit; cursor: pointer; }\n.rhythmite h2, .rhythmite h3 { font-family: \"Roboto Slab\", serif; }\n.rhythmite button:focus-visible, .rhythmite select:focus-visible, .rhythmite input:focus-visible, .chart:focus-visible, a:focus-visible {\n  outline: 3px solid #248f84; outline-offset: 3px;\n}\n.tr-icon { width: 21px; height: 21px; flex: none; }\n.workbench { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(305px, 1fr); gap: 18px; }\n.panel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }\n.panel-head { display: flex; align-items: center; justify-content: space-between; min-height: 54px; gap: 12px; padding: 11px 19px; border-bottom: 1px solid var(--line); }\n.rhythmite h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }\n.panel-head h2 { display: flex; align-items: center; gap: 9px; }\n.panel-head h2 .tr-icon { color: #3e6e5f; }\n.materials { display: flex; flex-wrap: wrap; gap: 13px; color: var(--quiet); font-size: 13px; }\n.materials span { display: inline-flex; align-items: center; gap: 6px; }\n.materials i, .deposit-chip { display: inline-block; width: 18px; height: 12px; flex: none; border: 1px solid #796e5266; border-radius: 3px; }\n.sand-key { background: repeating-linear-gradient(135deg, transparent 0 4px, #8a694b99 4.5px 5.5px, transparent 6px 8px), #dfbc83; }\n.mud-key { background: repeating-linear-gradient(0deg, #85877a 0 2px, #50584e 2.5px 3.5px); }\n.specimen { display: flex; flex-direction: column; }\n.scene-wrap {\n  flex: 1; position: relative; min-height: clamp(285px, 23.8vw, 365px);\n  background: linear-gradient(135deg, #f2f5ec, #e6eee4);\n}\n.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }\n.orientation { pointer-events: none; position: absolute; z-index: 1; inset: 15px 21px auto; display: flex; justify-content: space-between; color: #536a5b; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; }\n.older { position: absolute; top: 90%; left: 12%; font-size: 12px; color: #526357; }\n.older::before { content: \"\"; position: absolute; left: -9px; bottom: 48%; width: 6px; height: clamp(22px, 2.75vw, 42px); border-left: 1px solid #728674; border-bottom: 1px solid #728674; }\n.transport { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); min-height: 72px; }\n.transport button, .speed select, .dismiss { display: inline-flex; align-items: center; justify-content: center; height: 44px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }\n.transport .play { background: var(--teal); border-color: var(--teal); color: white; padding: 0 13px 0 10px; gap: 5px; font-size: 14px; font-weight: 600; min-width: 102px; }\n.transport .play:hover { background: #18564c; }\n.play .tr-icon { width: 17px; height: 17px; }\n.reset, .dismiss { width: 44px; padding: 0; }\n.reset:hover, .speed select:hover, .dismiss:hover { background: #edf3e9; }\n.reset .tr-icon { width: 18px; height: 18px; }\n.timeline { flex: 1 1 145px; min-width: 0; margin-inline-start: 6px; }\n.timeline span { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--quiet); }\n.timeline b { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }\n.timeline input { display: block; width: 100%; margin: 0; height: 26px; appearance: none; background: transparent; cursor: pointer; accent-color: var(--teal); }\n.timeline input::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(to right, var(--teal) var(--progress), #d4dbcf var(--progress)); }\n.timeline input::-webkit-slider-thumb { appearance: none; height: 13px; width: 13px; border-radius: 50%; margin-top: -4.5px; background: var(--teal); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--teal); }\n.timeline input::-moz-range-track { height: 4px; background: #d4dbcf; border-radius: 9px; }\n.timeline input::-moz-range-progress { height: 4px; background: var(--teal); }\n.timeline input::-moz-range-thumb { height: 10px; width: 10px; border-radius: 50%; background: var(--teal); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--teal); }\n.speed { position: relative; display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--quiet); }\n.speed select { appearance: none; padding: 0 24px 0 11px; font-weight: 600; font-size: 14px; min-width: 60px; }\n.speed svg { position: absolute; width: 13px; height: 13px; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; }\n.analysis { display: flex; flex-direction: column; }\n.cycle { color: #54675c; white-space: nowrap; font-size: 12px; line-height: 1.4; font-variant-numeric: tabular-nums; background: #edf2e9; padding: 3px 8px; border-radius: 5px; }\n.plot { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 15px 16px; gap: 10px; }\n.chart { display: block; width: 100%; height: 165px; flex: 1 0 150px; min-height: 0; cursor: crosshair; }\n.plot-note { color: var(--quiet); font-size: 12px; text-align: center; }\n.readings { display: grid; grid-template-columns: 1fr 1fr; }\n.readings div + div { text-align: right; }\n.readings span { display: block; color: var(--quiet); font-size: 12px; }\n.readings span::before { content: \"\"; display: inline-block; width: 15px; margin-right: 5px; vertical-align: middle; border-top: 2px solid #227c75; }\n.readings div + div span::before { border-top: 2px dashed #ab5b39; }\n.readings b { font-size: 21px; line-height: 1.35; font-weight: 600; font-variant-numeric: tabular-nums; }\n.readings small { color: var(--quiet); font-size: 12px; }\n.deposit { background: #f5f4e9; border-bottom: 1px solid var(--line); padding: 13px 16px 16px; }\n.deposit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }\n.section-label { color: var(--quiet); font-size: 13px; font-weight: 600; }\n.deposit-title { display: flex; align-items: center; gap: 8px; margin-top: 5px; }\n.deposit-title h3 { margin: 0; color: #3d4536; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }\n.deposit p { font-size: 14px; color: #566051; margin: 6px 0 0; line-height: 1.45; }\n.phase-section { container-type: inline-size; padding: 10px 16px 14px; border-top: 1px solid var(--line); }\n.phase-head { margin-bottom: 7px; }\n.phase-head h2 { font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: normal; color: var(--quiet); }\n.rhythmite .info { display: inline-flex; align-items: center; flex: none; gap: 4px; min-height: 30px; padding: 0 2px; color: var(--teal); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; background: transparent; border: 0; }\n.info .tr-icon { width: 15px; height: 15px; }\n.phase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }\n.phase { padding: 8px 4px; min-height: 46px; text-align: center; background: var(--card); border: 1px solid #aebeb1; border-radius: 6px; }\n.phase:hover { border-color: var(--teal); background: #f1f6ee; }\n.rhythmite .phase[aria-pressed=\"true\"] { color: white; background: var(--teal); border-color: var(--teal); box-shadow: inset 0 -3px #154b43; }\n.phase b, .phase small { display: block; }\n.phase b { font-size: 14px; font-weight: 650; }\n.phase small { color: var(--quiet); font-size: 12px; }\n.phase[aria-pressed=\"true\"] small { color: #f0f6ee; }\n.rhythmite dialog { max-width: min(510px, 90vw); max-height: 84dvh; padding: 24px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 75px #142e3230; }\n.rhythmite dialog::backdrop { background: #17372f50; }\n.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; }\n.dialog-head h2 { font-size: 26px; line-height: 1.15; }\n.rhythmite dialog p { color: var(--quiet); }\n.sources { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; margin-bottom: 0; }\n.sources a { color: var(--teal); }\n@container (max-width: 850px) {\n  .workbench { grid-template-columns: minmax(0, 1.6fr) minmax(265px, 1fr); gap: 12px; }\n  .panel-head, .transport, .phase-section { padding-inline: 12px; }\n}\n@container (max-width: 700px) {\n  .workbench { grid-template-columns: minmax(0, 1fr); }\n  .scene-wrap { min-height: clamp(225px, 50cqw, 320px); }\n  .chart { flex: none; height: 150px; }\n}\n@container (470px < width <= 700px) {\n  .analysis { display: grid; grid-template-columns: 1fr 1.3fr; }\n  .deposit { grid-row: span 2; border-bottom: 0; border-right: 1px solid var(--line); }\n}\n@container (max-width: 445px) {\n  .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@container (max-width: 470px) {\n  .orientation { inset: 10px 12px auto; }\n  .panel-head { min-height: 45px; gap: 6px; flex-wrap: wrap; }\n  .panel-head h2 { font-size: 15px; gap: 5px; }\n  .materials { font-size: 12px; gap: 8px; }\n  .materials i { width: 13px; }\n  .speed { margin-inline-start: auto; }\n  .timeline { flex-basis: 100%; margin: 0; }\n  .plot, .deposit { padding: 12px; }\n}\n@container (max-width: 310px) {\n  .transport { display: grid; grid-template-columns: auto auto 1fr; gap: 4px; padding-inline: 8px; }\n  .transport .play { min-width: 88px; padding-inline: 4px; }\n  .speed { gap: 3px; }\n  .speed select { min-width: 50px; padding-inline: 8px 20px; }\n  .timeline { grid-column: 1 / -1; }\n}\n" };
   (function (globalThis) {
 // Ruft frame(dt) zu jedem Bildschirmbild auf, aber nur solange das Applet zu sehen ist.
 (function (Kit) {
@@ -307,6 +307,7 @@ Kit.FrameLoop = FrameLoop;
 
   const periodHours = 12.4206;
   const cycles = 3;
+  const peakLevel = 1.5;
   const peakCurrent = 0.8;
   const transportThreshold = 0.28;
   const slackWidth = Math.asin(transportThreshold / peakCurrent) / (2 * Math.PI);
@@ -342,7 +343,10 @@ Kit.FrameLoop = FrameLoop;
     const flow = Math.sin(angle);
     const bed = beds.find(b => time < b.end) || beds[beds.length - 1];
     const phase = bed.material === 'sand' ? (bed.direction > 0 ? 'flood' : 'ebb') : (level > 0 ? 'high' : 'low');
-    return { time, cycle, fraction, level, flow, waterMetres: level * 1.5, current: flow * peakCurrent, phase, material: bed.material };
+    const phaseStart = Math.max(0, bed.start - cycle);
+    const phaseEnd = Math.min(1, bed.end - cycle);
+    return { time, cycle, fraction, level, flow, waterMetres: level * peakLevel, current: flow * peakCurrent,
+      phase, material: bed.material, phaseStart, phaseEnd };
   }
 
   function depositsAt(time) {
@@ -359,7 +363,7 @@ Kit.FrameLoop = FrameLoop;
     return layers;
   }
 
-  R.model = { periodHours, cycles, peakCurrent, transportThreshold, slackWidth, clampTime, stateAt, depositsAt };
+  R.model = { periodHours, cycles, peakLevel, peakCurrent, transportThreshold, slackWidth, clampTime, stateAt, depositsAt };
 })(globalThis.TidalRhythmites = globalThis.TidalRhythmites || {});
 
 // Isometric cutaway: x runs towards land, z runs from the near to the far face.
@@ -402,6 +406,15 @@ Kit.FrameLoop = FrameLoop;
     }
   }
 
+  function arrow(ctx, ax, ay, bx, by, color) {
+    const angle = Math.atan2(by - ay, bx - ax);
+    const head = Math.min(6, Math.hypot(bx - ax, by - ay) * 0.38);
+    ctx.lineCap = 'round';
+    path(ctx, [[ax, ay], [bx, by]], null, color, 2);
+    path(ctx, [[bx - head * Math.cos(angle - 0.5), by - head * Math.sin(angle - 0.5)], [bx, by],
+      [bx - head * Math.cos(angle + 0.5), by - head * Math.sin(angle + 0.5)]], null, color, 2);
+  }
+
   // Both canvases use CSS pixels for drawing, including on high-DPI displays.
   R.sizeCanvas = function (canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -421,7 +434,20 @@ Kit.FrameLoop = FrameLoop;
     const context = canvas.getContext('2d');
     const textures = { mud: grainPattern(context, 71, true), sand: grainPattern(context, 48, false) };
     const random = randomGenerator(192);
-    const flecks = Array.from({ length: 185 }, () => [random(), random(), random(), random()]);
+    const glints = Array.from({ length: 125 }, () => [random(), random(), random(), random()]);
+    const grains = [];
+    const columns = 20, rows = 9;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
+        for (const material of ['sand', 'mud']) {
+          grains.push({
+            material, u: (col + random()) / columns, z: (row + random()) / rows,
+            phase: random(), size: random()
+          });
+        }
+      }
+    }
+    grains.sort((a, b) => b.z - a.z);
     const sampleCount = 80;
 
     return function drawScene(state) {
@@ -462,6 +488,7 @@ Kit.FrameLoop = FrameLoop;
         { material: 'mud', direction: 0, thickness: 0.27, old: true },
       ];
       const layers = substrate.concat(R.model.depositsAt(state.time));
+      const sandTransport = state.material === 'sand';
 
       let depth = 0;
       // Relief changes gradually with accumulated thickness, keeping thin drapes conformable.
@@ -475,9 +502,12 @@ Kit.FrameLoop = FrameLoop;
         const base = (x, z) => front(x, z, boundary(x, z, depth));
         const near = curve(0, 1, x => top(x, 0)).concat(curve(1, 0, x => base(x, 0)));
         const side = curve(0, 1, z => top(1, z), 24).concat(curve(1, 0, z => base(1, z), 24));
+        const forming = !layer.old && index === layers.length - 1 && layer.material === state.material;
         const sandColor = layer.old ? '#c5aa7c' : (layer.direction > 0 ? '#dfbc83' : '#d5ae72');
         const mudColor = layer.old ? '#888677' : '#85877a';
-        path(ctx, near, sandy ? sandColor : mudColor);
+        const layerColor = sandy ? sandColor : mudColor;
+        const freshColor = sandy ? '#edb15f' : '#626e65';
+        path(ctx, near, forming ? freshColor : layerColor);
         ctx.save();
         ctx.clip();
         ctx.fillStyle = textures[layer.material];
@@ -521,7 +551,7 @@ Kit.FrameLoop = FrameLoop;
       const bed = (x, z) => front(x, z, boundary(x, z, depth));
       const topBed = curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24),
         curve(1, 0, x => bed(x, 1)), curve(1, 0, z => bed(0, z), 24));
-      path(ctx, topBed, state.material === 'sand' ? '#c7b88d' : '#9eaa99');
+      path(ctx, topBed, sandTransport ? '#d9be84' : '#95a49b');
       ctx.save();
       ctx.clip();
       const drift = 0.014 * (1 - Math.cos(state.time * 2 * Math.PI));
@@ -536,33 +566,57 @@ Kit.FrameLoop = FrameLoop;
       const surface = (x, z) => front(x, z, surfaceY + 1.25 * Math.sin(17 * x + z * 3 - state.time * 14) + 0.75 * Math.sin(39 * x + 4 * z + state.time * 8));
       const nearWater = curve(0, 1, x => surface(x, 0)).concat(curve(1, 0, x => bed(x, 0)));
       const sideWater = curve(0, 1, z => surface(1, z), 24).concat(curve(1, 0, z => bed(1, z), 24));
-      path(ctx, nearWater, tint(surfaceY, bottom - depth * unit, '#58b3afbb', '#4a9188a8'), '#438f8d66', 0.9);
-      path(ctx, sideWater, '#427f79ad', '#468b8466', 0.8);
-
-      // Sand saltates near the bed. Fine particles settle vertically near slack water.
-      const sandy = state.material === 'sand';
-      const travel = (1 - Math.cos(state.time * 2 * Math.PI)) * 0.20;
+      const topWater = curve(0, 1, x => surface(x, 0)).concat(curve(0, 1, z => surface(1, z), 24),
+        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
+      const waterOutline = curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24),
+        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
+      const travel = (1 + state.level) * 0.20;
+      // Fines settle fastest at slack water. Use model time so seeking reproduces each trajectory.
+      const settling = state.time + 0.8 * Math.sin(4 * Math.PI * state.time) / (4 * Math.PI);
+      const grainScale = Math.max(0.78, Math.min(1.25, w / 620));
       ctx.save();
-      path(ctx, nearWater, null, 'transparent');
-      ctx.closePath();
+      path(ctx, waterOutline, tint(surfaceY + dy, bottom - depth * unit, '#9bcfc3c9', '#88c2b67a'));
       ctx.clip();
-      for (const [u, v, r, f] of flecks) {
-        const x = (u + travel) % 1, b = bed(x, 0)[1], s = surface(x, 0)[1];
-        const above = sandy ? 1 + (1 - Math.cos((x * 32 + f * 4) * Math.PI)) * (2 + v * 6) : (1 - (v + state.time * 4) % 1) * (b - s);
-        const y = b - above;
-        ctx.fillStyle = sandy ? 'rgba(137,100,53,.66)' : 'rgba(79,91,76,.69)';
+      for (const { material, u, z, phase, size } of grains) {
+        const sand = material === 'sand';
+        const x = (u + travel * (sand ? 0.65 : 1) * (0.85 + 0.3 * size)) % 1;
+        const [px, floorY] = bed(x, z);
+        const waterDepth = floorY - surface(x, z)[1];
+        const radius = grainScale * (1 - 0.25 * z) * (sand ? 1.7 + size : 1.15 + size * 0.85);
+        let lift;
+        if (sand) {
+          const hop = Math.abs(Math.sin(Math.PI * (phase + travel * 22)));
+          lift = radius * 0.6 + Math.abs(state.flow) * hop * Math.min(unit * (0.3 + size), waterDepth * 0.18);
+        } else {
+          lift = waterDepth * (1 - (phase + settling * (0.8 + 0.4 * size)) % 1);
+        }
+        const moving = sand === sandTransport;
+        ctx.globalAlpha = (1 - 0.23 * z) * (moving ? 1 : 0.75);
+        const py = floorY - lift;
+        if (!sand && !sandTransport) {
+          const tail = Math.min(radius * (2 + size), waterDepth - lift);
+          path(ctx, [[px, py - tail], [px, py]], null, '#47675e99', radius);
+        }
         ctx.beginPath();
-        ctx.ellipse(left + length * x, y, 0.65 + r * 0.75, 0.5 + r * 0.46, 0, 0, Math.PI * 2);
+        ctx.ellipse(px, py, radius, radius * (sand ? 0.66 : 0.85), 0, 0, Math.PI * 2);
+        const sandInk = sandTransport ? '#ffd28a' : '#b8ab86';
+        ctx.fillStyle = sand ? sandInk : '#2f4741';
         ctx.fill();
+        if (sand) {
+          ctx.strokeStyle = '#73502e';
+          ctx.lineWidth = 0.9 * grainScale;
+          ctx.stroke();
+        }
       }
       ctx.restore();
 
-      const topWater = curve(0, 1, x => surface(x, 0)).concat(curve(0, 1, z => surface(1, z), 24),
-        curve(1, 0, x => surface(x, 1)), curve(1, 0, z => surface(0, z), 24));
-      path(ctx, topWater, tint(surfaceY + dy, surfaceY + tilt, '#b2d8c9e6', '#81c4bbea'), '#559b9199', 1);
+      // Glaze the visible faces after the grains so even the far side reads as submerged.
+      path(ctx, nearWater, tint(surfaceY, bottom - depth * unit, '#58b3af40', '#4a918838'), '#438f8d66', 0.9);
+      path(ctx, sideWater, '#427f794f', '#468b8466', 0.8);
+      path(ctx, topWater, tint(surfaceY + dy, surfaceY + tilt, '#c6e7d855', '#81c4bb40'), '#559b9199', 1);
       ctx.save();
       ctx.clip();
-      for (const [u, z, r, f] of flecks) {
+      for (const [u, z, r, f] of glints) {
         const x = (u + travel * 0.5) % 1;
         const [px, py] = surface(x, z);
         const span = (3 + r * 16) * w / 740;
@@ -573,20 +627,27 @@ Kit.FrameLoop = FrameLoop;
         ctx.lineWidth = 0.7 + r * 0.8;
         ctx.stroke();
       }
-      if (Math.abs(state.current) >= R.model.transportThreshold) {
+      if (sandTransport) {
         for (const [cx, z] of [[0.20, 0.3], [0.52, 0.65], [0.81, 0.38]]) {
           const dir = Math.sign(state.flow), span = 0.08 * Math.abs(state.flow);
           const [ax, ay] = surface(cx - dir * span, z), [bx, by] = surface(cx + dir * span, z);
-          const angle = Math.atan2(by - ay, bx - ax);
-          ctx.lineCap = 'round';
-          path(ctx, [[ax, ay], [bx, by]], null, '#26786f', 2.0);
-          path(ctx, [[bx - 6 * Math.cos(angle - 0.45), by - 6 * Math.sin(angle - 0.45)], [bx, by],
-            [bx - 6 * Math.cos(angle + 0.45), by - 6 * Math.sin(angle + 0.45)]], null, '#26786f', 2);
+          arrow(ctx, ax, ay, bx, by, '#216a61');
         }
       }
       ctx.restore();
+      if (!sandTransport) {
+        ctx.save();
+        for (const [x, z] of [[0.18, 0.28], [0.50, 0.72], [0.82, 0.4]]) {
+          const [px, floorY] = bed(x, z);
+          const column = floorY - surface(x, z)[1];
+          const tip = floorY - column * 0.18;
+          arrow(ctx, px, tip - Math.min(column * 0.57, 24), px, tip, '#37564d');
+        }
+        ctx.restore();
+      }
       path(ctx, curve(0, 1, x => surface(x, 0)), null, '#e7f7e7bd', 1.3);
-      path(ctx, curve(0, 1, x => bed(x, 0)), null, '#546a4d9c', 1);
+      const edge = sandTransport ? '#94632d' : '#46584e';
+      path(ctx, curve(0, 1, x => bed(x, 0)).concat(curve(0, 1, z => bed(1, z), 24)), null, edge, 1.4);
 
       // Bracket the actual deposits between the last two completed low waters.
       const completed = Math.floor(state.time);
@@ -611,20 +672,32 @@ Kit.FrameLoop = FrameLoop;
 (function (R) {
   'use strict';
 
-  const left = 30, right = 12;
+  const left = 42, right = 49;
   R.chartFraction = (x, width) => Math.max(0, Math.min(1, (x - left) / (width - left - right)));
 
-  R.drawChart = function (canvas, state, formatHours) {
+  R.drawChart = function (canvas, state, format, phaseLabel) {
     const { ctx, w, h } = R.sizeCanvas(canvas);
     if (!w || !h) return;
-    const top = 13, bottom = h - 25, span = w - left - right;
+    const top = 26, bottom = h - 25, span = w - left - right;
     const x = f => left + span * f;
     const y = value => top + (bottom - top) * (1 - value) / 2;
     ctx.textBaseline = 'middle';
-    ctx.textAlign = 'right';
+    const start = x(state.phaseStart), end = x(state.phaseEnd);
+    const sand = state.material === 'sand';
+    ctx.fillStyle = sand ? '#f5ecda' : '#e2e9e2';
+    ctx.fillRect(start, top, end - start, bottom - top);
+    ctx.fillStyle = sand ? '#805c2b' : '#46594e';
+    ctx.fillRect(start, top - 2, end - start, 2);
+    ctx.textAlign = 'center';
+    const halfLabel = ctx.measureText(phaseLabel).width / 2;
+    ctx.fillText(phaseLabel, Math.max(left + halfLabel, Math.min(x(1) - halfLabel, (start + end) / 2)), top - 11);
     for (const value of [-1, 0, 1]) {
-      ctx.fillStyle = '#637370';
-      ctx.fillText(['−1', '0', '+1'][value + 1], left - 8, y(value));
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#226962';
+      ctx.fillText(format.format(value * R.model.peakLevel) + ' m', left - 5, y(value));
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#934c30';
+      ctx.fillText(format.format(value * R.model.peakCurrent) + ' m/s', x(1) + 5, y(value));
       ctx.strokeStyle = value === 0 ? '#bdc6be' : '#dce1d8';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -642,8 +715,10 @@ Kit.FrameLoop = FrameLoop;
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#637370';
-      ctx.textAlign = step === 0 ? 'left' : (step === 4 ? 'right' : 'center');
-      ctx.fillText(formatHours(f * R.model.periodHours) + ' h', x(f), bottom + 16);
+      ctx.textAlign = 'center';
+      if (w >= 300 || step % 2 === 0) {
+        ctx.fillText(format.format((state.cycle + f) * R.model.periodHours) + ' h', x(f), bottom + 16);
+      }
     }
 
     function trace(fn, color, dashed) {
@@ -687,16 +762,16 @@ Kit.FrameLoop = FrameLoop;
   const words = {
     de: {
       section: 'Sedimentquerschnitt', sand: 'Sand', mud: 'Schlamm', sea: 'Seewärts', land: 'Landwärts',
-      older: 'Ältere Lagen', play: 'Abspielen', pause: 'Anhalten', reset: 'Zum Anfang', speed: 'Wiedergabegeschwindigkeit',
+      older: 'Ältere Lagen', play: 'Abspielen', pause: 'Pause', reset: 'Zum Anfang', speed: 'Wiedergabegeschwindigkeit', pace: 'Tempo',
       time: 'Modellzeit', cycle: 'Zyklus', chart: 'Gezeitenzyklus', level: 'Wasserstand', flow: 'Strömung',
-      tideLabel: '1 Tide', relative: 'Kurven auf den jeweiligen Höchstwert normiert', phases: 'Phasen erkunden', info: 'Zum Modell', close: 'Schließen',
+      tideLabel: '1 Tide', chooseTime: 'Zeitpunkt im Diagramm wählen', phases: 'Phasen erkunden', info: 'Zum Modell', close: 'Schließen',
       low: 'Niedrigwasser', flood: 'Flutstrom', high: 'Hochwasser', ebb: 'Ebbstrom',
-      lowHint: 'Stillwasser', floodHint: 'Landwärts', highHint: 'Stillwasser', ebbHint: 'Seewärts',
-      depositing: 'Aktuelle Ablagerung', sandName: 'Schräg geschichteter Sand', mudName: 'Fein laminierter Schlamm',
-      floodNote: 'Rippel wandern landwärts. Auf ihrer Leeseite lagert sich Sand in geneigten Lamellen ab.',
-      ebbNote: 'Rippel wandern seewärts. Die neuen Sandlamellen fallen in die entgegengesetzte Richtung ein.',
-      lowNote: 'Um Niedrigwasser kommt die Strömung zur Ruhe. Feiner Schlamm sinkt ab und überzieht die Rippel.',
-      highNote: 'Um Hochwasser kehrt die Strömung um. Feiner Schlamm setzt sich als dünne Lage auf dem Sand ab.',
+      lowHint: 'Schlamm sinkt', floodHint: 'Sand landwärts', highHint: 'Schlamm sinkt', ebbHint: 'Sand seewärts',
+      depositing: 'Ablagerung bei', floodTitle: 'Sand wandert landwärts', ebbTitle: 'Sand wandert seewärts', mudTitle: 'Schlamm setzt sich ab',
+      floodNote: 'Sandkörner springen über den Boden. Hinter den Rippelkämmen wachsen zum Land geneigte Sandlagen.',
+      ebbNote: 'Die Strömung trägt Sand zurück zum Meer. Die neuen Sandlagen sind entgegengesetzt zur Flutlage geneigt.',
+      lowNote: 'Bei niedrigem Wasserstand kommt die Strömung zur Ruhe. Feine Schlammpartikel sinken auf die Sandrippel.',
+      highNote: 'Bei hohem Wasserstand kommt die Strömung zur Ruhe. Feiner Schlamm bedeckt den Sand des Flutstroms mit einer dünnen Lage.',
       sceneAlt: 'Wasserkörper über einem aufgeschnittenen Sedimentprofil. Ältere Lagen liegen unten.',
       chartAlt: 'Wasserstand und Strömung über einen Zyklus. Die Markierungen zeigen den gewählten Zeitpunkt.',
       infoTitle: 'Wie das Modell funktioniert',
@@ -707,12 +782,12 @@ Kit.FrameLoop = FrameLoop;
     },
     en: {
       section: 'Sediment cross-section', sand: 'Sand', mud: 'Mud', sea: 'Seaward', land: 'Landward',
-      older: 'Older beds', play: 'Play', pause: 'Pause', reset: 'Back to start', speed: 'Playback speed',
+      older: 'Older beds', play: 'Play', pause: 'Pause', reset: 'Back to start', speed: 'Playback speed', pace: 'Speed',
       time: 'Model time', cycle: 'Cycle', chart: 'Tidal cycle', level: 'Water level', flow: 'Current',
-      tideLabel: '1 tide', relative: 'Curves scaled to their respective peak values', phases: 'Explore the phases', info: 'About the model', close: 'Close',
+      tideLabel: '1 tide', chooseTime: 'Select a time on the chart', phases: 'Explore the phases', info: 'About the model', close: 'Close',
       low: 'Low tide', flood: 'Flood current', high: 'High tide', ebb: 'Ebb current',
-      lowHint: 'Slack water', floodHint: 'Landward', highHint: 'Slack water', ebbHint: 'Seaward',
-      depositing: 'Current deposit', sandName: 'Cross-laminated sand', mudName: 'Finely laminated mud',
+      lowHint: 'Mud settles', floodHint: 'Sand landward', highHint: 'Mud settles', ebbHint: 'Sand seaward',
+      depositing: 'Deposit at', floodTitle: 'Sand moves landward', ebbTitle: 'Sand moves seaward', mudTitle: 'Mud settles',
       floodNote: 'Ripples migrate landward. Sand collects on their lee sides in inclined laminae.',
       ebbNote: 'Ripples migrate seaward. The new sand laminae dip in the opposite direction.',
       lowNote: 'The current slows around low tide. Fine mud settles out and drapes the ripples.',
@@ -736,10 +811,6 @@ Kit.FrameLoop = FrameLoop;
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     chevron: '<path d="m7 10 5 5 5-5"/>',
-    low: '<path d="M3 18q3-2 6 0t6 0 6 0M12 3v9m-4-4 4 4 4-4"/>',
-    high: '<path d="M3 8q3-2 6 0t6 0 6 0M12 21v-9m-4 4 4-4 4 4"/>',
-    flood: '<path d="M3 18q3-2 6 0t6 0 6 0M4 13l13-8m-6-1 7 .2-1.9 6.8"/>',
-    ebb: '<path d="M3 18q3-2 6 0t6 0 6 0M20 4 7 12m6 1-7-.2 1.9-6.8"/>',
   };
   const phases = ['low', 'flood', 'high', 'ebb'];
   function icon(key) {
@@ -767,31 +838,30 @@ Kit.FrameLoop = FrameLoop;
           <div class="transport">
             <button class="play" type="button"></button>
             <button class="reset" type="button" title="${t.reset}" aria-label="${t.reset}">${icon('reset')}</button>
+            <label class="speed"><span>${t.pace}</span><select title="${t.speed}" aria-label="${t.speed}"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>${icon('chevron')}</label>
             <label class="timeline"><span>${t.time}<b class="time-value"></b></span>
               <input type="range" min="0" max="${model.cycles}" step="0.0001" aria-label="${t.time}">
             </label>
-            <label class="speed"><select title="${t.speed}" aria-label="${t.speed}"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>${icon('chevron')}</label>
           </div>
+          <section class="phase-section" aria-labelledby="phase-heading">
+            <div class="phase-head"><h2 id="phase-heading">${t.phases}</h2></div>
+            <div class="phase-grid">${phases.map(key => `<button class="phase" type="button" data-phase="${key}"><span><b>${t[key]}</b><small>${t[key + 'Hint']}</small></span></button>`).join('')}</div>
+          </section>
         </section>
         <section class="panel analysis">
-          <header class="panel-head"><h2>${icon('chart')}${t.chart}</h2><span class="cycle"></span></header>
-          <div class="plot">
-            <div class="plot-key"><span><i></i>${t.level}</span><span><i></i>${t.flow}</span></div>
-            <canvas class="chart" role="img" title="${t.relative}" aria-label="${t.chartAlt} ${t.relative}."></canvas>
-            <div class="plot-note">${t.relative}</div>
-            <div class="readings"><div><span>${t.level}</span><b class="level"></b> <small>m</small></div><div><span>${t.flow}</span><b class="flow"></b> <small>m/s</small></div></div>
-          </div>
           <div class="deposit">
-            <div class="section-label">${t.depositing}</div>
+            <div class="deposit-head"><div class="section-label"></div><button class="info" type="button">${icon('info')}${t.info}</button></div>
             <div class="deposit-title"><i class="deposit-chip"></i><h3></h3></div>
             <p></p>
           </div>
+          <header class="panel-head"><h2>${icon('chart')}${t.chart}</h2><span class="cycle"></span></header>
+          <div class="plot">
+            <div class="readings"><div><span>${t.level}</span><b class="level"></b> <small>m</small></div><div><span>${t.flow}</span><b class="flow"></b> <small>m/s</small></div></div>
+            <canvas class="chart" role="slider" tabindex="0" aria-label="${t.chooseTime}" aria-description="${t.chartAlt}" aria-valuemin="0" aria-valuemax="${model.cycles * model.periodHours}"></canvas>
+            <div class="plot-note">${t.chooseTime}</div>
+          </div>
         </section>
       </div>
-      <section class="phase-section">
-        <div class="phase-head"><h2>${t.phases}</h2><button class="info" type="button">${icon('info')}${t.info}</button></div>
-        <div class="phase-grid">${phases.map(key => `<button class="phase" type="button" data-phase="${key}"><span class="phase-icon">${icon(key)}</span><span><b>${t[key]}</b><small>${t[key + 'Hint']}</small></span></button>`).join('')}</div>
-      </section>
       <dialog><div class="dialog-head"><h2>${t.infoTitle}</h2><button class="dismiss" type="button" aria-label="${t.close}">${icon('close')}</button></div>
         <p>${t.info1}</p><p>${t.info2}</p><p>${t.info3}</p>
         <p class="sources"><a href="https://commons.wikimedia.org/wiki/File:Tidal_Rhythmites.jpg" target="_blank" rel="noopener">${t.source}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a><br><a href="https://tidesandcurrents.noaa.gov/about_harmonic_constituents" target="_blank" rel="noopener">${t.tideSource}</a></p>
@@ -805,7 +875,7 @@ Kit.FrameLoop = FrameLoop;
     const get = selector => app.querySelector(selector);
     const canvas = get('.scene'), chart = get('.chart'), slider = get('input'), play = get('.play'), speed = get('select');
     const cycle = get('.cycle'), timeValue = get('.time-value'), level = get('.level'), flow = get('.flow');
-    const chip = get('.deposit-chip'), bedName = get('.deposit h3'), note = get('.deposit p');
+    const depositLabel = get('.section-label'), chip = get('.deposit-chip'), bedName = get('.deposit h3'), note = get('.deposit p');
     const dialog = get('dialog'), buttons = Array.from(app.querySelectorAll('.phase'));
     dialog.setAttribute('aria-label', t.infoTitle);
     speed.options[0].text = hours.format(0.5) + '×';
@@ -822,10 +892,12 @@ Kit.FrameLoop = FrameLoop;
     function render() {
       const state = model.stateAt(time);
       drawScene(state);
-      R.drawChart(chart, state, value => hours.format(value));
+      R.drawChart(chart, state, hours, t[state.phase]);
       cycle.textContent = t.cycle + ' ' + (state.cycle + 1) + ' / ' + model.cycles;
       const minutes = Math.round(time * model.periodHours * 60);
       timeValue.textContent = Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0') + ' min';
+      chart.setAttribute('aria-valuenow', (time * model.periodHours).toFixed(4));
+      chart.setAttribute('aria-valuetext', timeValue.textContent + ', ' + t[state.phase]);
       slider.value = time;
       slider.setAttribute('aria-valuetext', timeValue.textContent);
       slider.style.setProperty('--progress', time / model.cycles * 100 + '%');
@@ -835,8 +907,9 @@ Kit.FrameLoop = FrameLoop;
       if (previousPhase !== state.phase) {
         previousPhase = state.phase;
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.phase === state.phase)));
+        depositLabel.textContent = t.depositing + ' ' + (lang === 'en' ? t[state.phase].toLowerCase() : t[state.phase]);
         chip.className = 'deposit-chip ' + state.material + '-key';
-        bedName.textContent = state.material === 'sand' ? t.sandName : t.mudName;
+        bedName.textContent = state.material === 'sand' ? t[state.phase + 'Title'] : t.mudTitle;
         note.textContent = t[state.phase + 'Note'];
       }
     }
@@ -857,6 +930,17 @@ Kit.FrameLoop = FrameLoop;
         seek(model.stateAt(time).cycle + i / 4);
       };
     });
+    // Give both time controls useful keyboard increments (ten minutes or one hour).
+    chart.onkeydown = slider.onkeydown = event => {
+      const steps = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10, PageUp: 60, PageDown: -60 };
+      let target = time + steps[event.key] / (60 * model.periodHours);
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = model.cycles;
+      if (!Number.isFinite(target)) return;
+      event.preventDefault();
+      setPaused(true);
+      seek(target);
+    };
     chart.onclick = event => {
       setPaused(true);
       const fraction = R.chartFraction(event.clientX - chart.getBoundingClientRect().left, chart.clientWidth);
