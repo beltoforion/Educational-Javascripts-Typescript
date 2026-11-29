@@ -122,6 +122,13 @@
             "webRoot": "${workspaceFolder}"
         },
         {
+            "name": "tidal-rhythmites",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/tidal-rhythmites/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
             "name": "tides",
             "type": "chrome",
             "request": "launch",

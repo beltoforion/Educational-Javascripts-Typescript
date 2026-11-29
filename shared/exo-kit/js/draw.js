@@ -12,7 +12,7 @@ const draw = {
     ctx.lineJoin = 'round';
     ctx.lineWidth = (parseFloat(font) || 15) * 4 / 15;
     ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+    ctx.strokeStyle = Kit.colors.textHalo || 'rgba(0, 0, 0, 0.8)';
     ctx.strokeText(text, x, y);
     ctx.fillStyle = color || Kit.colors.text;
     ctx.fillText(text, x, y);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-szene="optik">
 <head>
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,6 +9,7 @@
 		html, body { margin: 0; background: transparent; }
 		.xk-root { margin: 0 auto; }
 	</style>
+	<link rel="stylesheet" href="../../shared/mond-applets/mond-applets.css"/>
 </head>
 <body>
 	<!-- Nackte Fassung zum Einbetten in einen Rahmen. Sprache über die Adresse: embed.html?lang=en -->
@@ -30,9 +31,11 @@
 	<script src="js/chart-view.js"></script>
 	<script src="js/tilt-input.js"></script>
 	<script src="js/app.js"></script>
+	<script src="../../shared/mond-applets/mond-applets.js"></script>
 	<script>
 	var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de';
 	document.documentElement.lang = lang;
+	if (lang === 'en') document.title = 'Retroreflector';
 	var applet = Retroreflector.mount(document.getElementById('applet'), { lang: lang });
 	</script>
 </body>

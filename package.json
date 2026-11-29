@@ -4,7 +4,7 @@
   "description": "Educational browser applets used on beltoforion.de",
   "license": "MIT",
   "scripts": {
-    "build": "npm run build:original-doppler-effect && npm run build:original-exoplanet-radial-velocity && npm run build:original-exoplanet-pulsar-timing && npm run build:original-exoplanet-transit && npm run build:game-of-life && npm run build:harmonic-oscillator && npm run build:original-magnetic-pendulum && npm run build:original-simulated-evolution",
+    "build": "npm run build:original-doppler-effect && npm run build:original-exoplanet-radial-velocity && npm run build:original-exoplanet-pulsar-timing && npm run build:original-exoplanet-transit && npm run build:game-of-life && npm run build:harmonic-oscillator && npm run build:original-magnetic-pendulum && npm run build:original-simulated-evolution && npm run build:tidal-rhythmites",
     "build:original-doppler-effect": "tsc -p originals/doppler-effect",
     "build:original-exoplanet-radial-velocity": "tsc -p originals/exoplanet-radial-velocity",
     "build:original-exoplanet-pulsar-timing": "tsc -p originals/exoplanet-pulsar-timing",
@@ -13,8 +13,9 @@
     "build:harmonic-oscillator": "tsc -p applets/harmonic-oscillator",
     "build:original-magnetic-pendulum": "tsc -p originals/magnetic-pendulum",
     "build:original-simulated-evolution": "tsc -p originals/simulated-evolution",
+    "build:tidal-rhythmites": "node applets/tidal-rhythmites/build.mjs",
     "build:tides": "npm --prefix applets/tides run build",
-    "test": "node --test applets/exoplanet-microlensing/test/physics.test.js applets/exoplanet-transit/test/transit.test.js applets/exoplanet-transit/test/scene.test.js applets/exoplanet-radial-velocity/test/orbit.test.js applets/exoplanet-pulsar-timing/test/pulsar.test.js applets/doppler-effect/test/wave.test.js applets/exoplanet-atlas/test/methods.test.js applets/tidal-friction/test/model.test.js applets/tidal-friction/test/globe.test.js applets/retroreflector/test/optics.test.js applets/lunar-laser-ranging/test/pulse.test.js applets/tidal-acceleration/test/model.test.js applets/tidal-acceleration/test/motion.test.js applets/tidal-acceleration/test/view.test.js"
+    "test": "node applets/tidal-rhythmites/build.mjs --check && node --test applets/exoplanet-microlensing/test/physics.test.js applets/exoplanet-transit/test/transit.test.js applets/exoplanet-transit/test/scene.test.js applets/exoplanet-radial-velocity/test/orbit.test.js applets/exoplanet-pulsar-timing/test/pulsar.test.js applets/doppler-effect/test/wave.test.js applets/exoplanet-atlas/test/methods.test.js applets/tidal-friction/test/model.test.js applets/tidal-friction/test/globe.test.js applets/retroreflector/test/optics.test.js applets/lunar-laser-ranging/test/pulse.test.js applets/tidal-acceleration/test/model.test.js applets/tidal-acceleration/test/motion.test.js applets/tidal-acceleration/test/view.test.js applets/tidal-rhythmites/test/model.test.js"
   },
   "devDependencies": {
     "typescript": "4.9.5"

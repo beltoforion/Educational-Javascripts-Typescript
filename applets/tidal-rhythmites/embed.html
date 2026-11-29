@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gezeitenrhythmite</title>
+  <link rel="stylesheet" href="../../shared/mond-applets/fonts/fonts.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <main id="applet"></main>
+  <noscript>Bitte aktiviere JavaScript, um das Sedimentprofil zu erkunden.</noscript>
+  <script src="tidal-rhythmites.js"></script>
+  <script>
+    var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de';
+    document.documentElement.lang = lang;
+    if (lang === 'en') document.title = 'Tidal rhythmites';
+    var applet = TidalRhythmites.mount(document.getElementById('applet'), { lang: lang });
+  </script>
+</body>
+</html>

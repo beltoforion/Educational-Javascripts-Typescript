@@ -1,0 +1,102 @@
+@import url("fonts/fonts.css");
+
+html.mond-applet {
+  --card: #fdfefa;
+  --ink: #203a34;
+  --quiet: #586a62;
+  --line: #d3d9ce;
+  --accent: #20685d;
+  --plot-background: #0e1b25;
+  --plot-text: #f0f4f1;
+  --plot-axis: #c3d4d6;
+  --plot-divider: #506774;
+  --plot-primary: #ffba62;
+  --plot-secondary: #78c6f0;
+  --plot-light: #ffe56e;
+  --plot-textHalo: #0e1b25;
+  font-family: "Open Sans", sans-serif;
+}
+html.mond-applet[data-szene="optik"] {
+  --plot-light: #ffe81a;
+}
+.mond-applet body > .xk-root { max-width: none; }
+.mond-applet .xk-root {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 14px/1.45 "Open Sans", sans-serif;
+  color: var(--ink);
+  background: var(--card);
+}
+.mond-applet-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.mond-applet-kopf h2 { margin: 0; font: 700 17px/1.3 "Roboto Slab", serif; }
+.mond-applet .xk-version, .mond-applet .xk-hint { color: var(--quiet); }
+.mond-applet .xk-canvas { background: var(--plot-background); }
+.mond-applet .xk-controls {
+  box-sizing: border-box;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+}
+.mond-applet .xk-hint { flex: 1; min-width: 11em; }
+.mond-applet .xk-slider-drawing {
+  position: static;
+  display: grid;
+  margin: 0 0 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+}
+.mond-applet .xk-slider input { width: clamp(76px, 14vw, 150px); accent-color: var(--accent); }
+.mond-applet .xk-icon {
+  color: #f7faf6;
+  background: #253d43;
+  border: 1px solid #819a9c;
+  border-radius: 7px;
+}
+.mond-applet .xk-icon:hover { border-color: #9dd5be; }
+.mond-applet .xk-icon[aria-pressed="true"] { background: var(--accent); border-color: #a4dec7; box-shadow: inset 0 0 0 1px #a4dec7; }
+.mond-applet .xk-icon:disabled { opacity: .42; }
+.mond-applet .xk-controls .xk-icon {
+  position: static;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  min-width: 0;
+  margin: 0;
+  padding: 9px;
+  color: var(--accent);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.mond-applet .xk-controls .xk-icon:hover { border-color: var(--accent); background: #edf3eb; }
+.mond-applet .xk-controls .xk-pause { color: #fff; background: var(--accent); border-color: var(--accent); }
+.mond-applet .xk-controls .xk-pause:hover { background: #18564c; }
+.mond-applet :is(button, input):focus-visible { outline: 3px solid #248f84; outline-offset: 2px; }
+.mond-applet .xk-toast { color: white; background: #233d42; border-color: #839a9a; }
+
+@media (max-width: 620px) {
+  .mond-applet-kopf, .mond-applet .xk-controls { padding: 9px 12px; }
+  .mond-applet .xk-controls:has(button) .xk-hint { display: none; }
+  .mond-applet .xk-controls .xk-hint:only-child { display: block; }
+}
+.mond-applet .xk-root:fullscreen {
+  border: 0;
+  border-radius: 0;
+  background: var(--plot-background);
+}
+.mond-applet .xk-root:fullscreen > * {
+  box-sizing: border-box;
+  width: min(100vw, calc((100vh - 120px) * var(--xk-aspect)));
+  margin-inline: auto;
+}
+.mond-applet .xk-root:fullscreen :is(.mond-applet-kopf, .xk-controls) { background: var(--card); }

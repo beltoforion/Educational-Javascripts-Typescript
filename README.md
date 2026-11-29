@@ -24,6 +24,7 @@ main folder for an overview, or the `index.html` inside an applet's folder.
 | [`applets/simulated-evolution`](applets/simulated-evolution) | Microbes evolving their movement patterns | [Simulating Evolution](https://beltoforion.de/en/simulated-evolution) | none |
 | [`applets/tidal-acceleration`](applets/tidal-acceleration) | Tides from free fall: the difference in the Moon's pull, with Earth held, falling or orbiting | – | none |
 | [`applets/tidal-friction`](applets/tidal-friction) | How tides slow Earth's rotation and push the Moon outward | [Tides: simulation](https://beltoforion.de/en/tides/simulation.php) | none |
+| [`applets/tidal-rhythmites`](applets/tidal-rhythmites) | Sand and mud accumulating during flood, ebb and slack water in an animated tidal cross-section | [Mond auf Abwegen (DE)](https://beltoforion.de/de/mond-auf-abwegen/) | Node.js (bundle) |
 | [`applets/tides`](applets/tides) | Tidal forces of Moon and Sun | [Tides Explained](https://beltoforion.de/en/tides) | webpack |
 | [`applets/wator`](applets/wator) | Wa-Tor predator-prey simulation | [World of Wator](https://beltoforion.de/en/wator) | none |
 
@@ -61,7 +62,7 @@ checked in. Open the main folder in Visual Studio Code, pick an applet in the
 
 ## Building
 
-Only needed after changing a `.ts` file.
+Rebuild the TypeScript applets after changing a `.ts` file.
 
 ```
 npm install          # once, installs TypeScript 4.9
@@ -108,6 +109,29 @@ is a set of plain scripts under its own global namespace (`Doppler`, `Microlensi
 `<Namespace>.mount(element, { lang: 'de' | 'en' })` starts it and returns
 `{ setPaused, seek, destroy }`; `embed.html?lang=en` is a bare page for an iframe. All of
 them are schematics, deliberately not to scale. `npm test` runs the checks of their models.
+
+The retroreflector, lunar laser ranging and tidal friction demos use the style of the
+“Mond auf Abwegen” article. To embed that style, open the applet's `embed.html?stil=artikel`
+(or `embed.html?stil=artikel&lang=en` for English). The shared styles and offline fonts are
+in [`shared/mond-applets`](shared/mond-applets). The fonts use the
+[Apache 2.0 license](shared/mond-applets/fonts/LICENSE.txt).
+
+The tidal rhythmites applet has two single-file distributions. Copy
+[`index.html`](applets/tidal-rhythmites/index.html) to open the simulation offline or use it in an iframe.
+To mount it in an existing article, copy only [`tidal-rhythmites.js`](applets/tidal-rhythmites/tidal-rhythmites.js).
+The widget includes its styles and draws its graphics locally.
+
+```html
+<div id="rhythmites"></div>
+<script src="tidal-rhythmites.js"></script>
+<script>
+  const applet = TidalRhythmites.mount(document.getElementById('rhythmites'), { lang: 'de' });
+</script>
+```
+
+The returned instance provides `setPaused(on)`, `seek(timeInCycles)` and `destroy()`.
+After editing the applet scripts, CSS or `embed.html` template, regenerate both files with
+`npm run build:tidal-rhythmites`.
 
 The tidal friction applet (`applets/tidal-friction`, namespace `TidalFriction`) is built on the
 same kit, which gained square buttons with a picture or sign lying on the drawing (`Shell.addIconChoice`,

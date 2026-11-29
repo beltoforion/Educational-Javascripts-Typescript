@@ -54,6 +54,7 @@ class SceneView {
   // Die Spiegelflächen. Beim Retroreflektor liegt zwischen ihnen der Glaskörper des Prismas.
   _reflector(ctx, scene) {
     const v = this.view, mirrors = scene.mirrors;
+    const mirrorColor = ExoKit.colors.mirror || v.mirrorColor;
     if (scene.kind === 'corner') {
       ctx.fillStyle = v.glassColor;
       ctx.beginPath();
@@ -62,13 +63,13 @@ class SceneView {
       ctx.lineTo(this._sx(mirrors[1].bx), this._sy(mirrors[1].by));
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = v.mirrorColor;
+      ctx.strokeStyle = mirrorColor;
       ctx.globalAlpha = 0.45;
       ctx.lineWidth = 1;
       ctx.stroke();                                               // Umriss samt der offenen Vorderseite
       ctx.globalAlpha = 1;
     }
-    ctx.strokeStyle = v.mirrorColor;
+    ctx.strokeStyle = mirrorColor;
     ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';

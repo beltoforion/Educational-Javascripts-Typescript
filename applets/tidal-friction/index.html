@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="mond-applet">
 <head>
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<title>Gezeitenreibung</title>
 	<link rel="stylesheet" href="../../shared/demo/applet.css"/>
 	<link rel="stylesheet" href="../../shared/exo-kit/exo-kit.css"/>
+	<link rel="stylesheet" href="../../shared/mond-applets/mond-applets.css"/>
 </head>
 <body>
 <div class="page">
@@ -27,7 +28,7 @@
 	<p class="hint">Die Erde ist hier ein Netz aus 197 Massepunkten, die durch Federn mit Dämpfern verbunden
 	   sind, mit überall gleicher Dichte. Mond und jeder Punkt ziehen sich gegenseitig an. Der Flutberg, sein Winkel
 	   zum Mond und die beiden Pfeile sind nicht eingezeichnet, sondern ergeben sich aus dieser Rechnung.
-	   Mit dem Regler unten rechts im Bild lässt sich die Tageslänge einstellen, gemessen in Mondumläufen:
+	   Mit dem Regler unten rechts lässt sich die Tageslänge einstellen, gemessen in Mondumläufen:
 	   Dauert ein Tag länger als ein Mondumlauf, hängt der Flutberg nach, und der Mond nähert sich. Dauert
 	   er genauso lang (gebundene Rotation), zeigt der Flutberg zum Mond, und es wird nichts übertragen.</p>
 
@@ -66,6 +67,7 @@
 	<script src="js/scene-view.js"></script>
 	<script src="js/chart-view.js"></script>
 	<script src="js/app.js"></script>
+	<script src="../../shared/mond-applets/mond-applets.js"></script>
 	<script>
 	var applet = TidalFriction.mount(document.getElementById('applet'), { lang: 'de' });
 	</script>

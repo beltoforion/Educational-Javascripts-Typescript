@@ -21,7 +21,7 @@ Kit.colors = Object.freeze({
 Kit.labelFont = function (scale, size, least) {
   const base = size || 15, lowest = least || 11;
   const fitted = Math.min(base + 5, Math.max(base, lowest / scale));
-  return fitted.toFixed(1) + 'px "DejaVu Sans", "Segoe UI", system-ui, Arial, sans-serif';
+  return fitted.toFixed(1) + 'px ' + (Kit.fontFamily || '"DejaVu Sans", "Segoe UI", system-ui, Arial, sans-serif');
 };
 
 // Texte, die in jedem Applet gleich lauten
