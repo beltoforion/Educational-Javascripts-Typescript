@@ -101,6 +101,13 @@
             "webRoot": "${workspaceFolder}"
         },
         {
+            "name": "little-boy",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/applets/little-boy/index.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
             "name": "lunar-laser-ranging",
             "type": "chrome",
             "request": "launch",

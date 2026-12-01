@@ -265,6 +265,13 @@ class Shell {
     this._toastTimer = setTimeout(() => this._toast.classList.remove('xk-shown'), 1000 * (seconds || 2.5));
   }
 
+  // Legt ein eigenes Element des Applets über das Bild (Titel, Bedienfeld …). Es wird mit dem Bild groß und
+  // klein, wenn seine Maße an der Breite des Rahmens hängen (CSS-Einheit cqw). Liefert das Element.
+  addOverlay(node) {
+    this._stage().append(node);
+    return node;
+  }
+
   // Knopf unten links im Bild, neben dem zum Anhalten: bringt das Applet auf den ganzen Schirm und zurück.
   _addFullscreenButton() {
     const button = document.createElement('button'), root = this.root;

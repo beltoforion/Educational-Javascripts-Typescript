@@ -16,6 +16,7 @@ main folder for an overview, or the `index.html` inside an applet's folder.
 | [`applets/exoplanet-transit`](applets/exoplanet-transit) | Finding planets by transits | [Transit Method](https://beltoforion.de/en/exoplanets/transit-method.php) | none |
 | [`applets/game-of-life`](applets/game-of-life) | John Conway's Game of Life | [Conway's Game of Life](https://beltoforion.de/en/game_of_life) | TypeScript |
 | [`applets/harmonic-oscillator`](applets/harmonic-oscillator) | Analytic solution of the damped harmonic oscillator | [Damped Harmonic Oscillator](https://beltoforion.de/en/harmonic_oscillator) | TypeScript |
+| [`applets/little-boy`](applets/little-boy) | Chain reaction in the gun-type atomic bomb "Little Boy": about 8000 atoms, neutron paths, 3D model (WebGL2) | [Simulating a nuclear chain reaction](https://beltoforion.de/en/little_boy) | none |
 | [`applets/lunar-laser-ranging`](applets/lunar-laser-ranging) | Earth and Moon to scale, with laser pulses travelling between them in real time | – | none |
 | [`applets/magnetic-pendulum`](applets/magnetic-pendulum) | Basins of attraction of a pendulum over magnets | [The Magnetic Pendulum](https://beltoforion.de/en/magnetic-pendulum) | none |
 | [`applets/planetary-disk`](applets/planetary-disk) | Dust disk around the Sun with Lagrange points and Trojans | – | none |
@@ -160,6 +161,22 @@ right angles, the cross-section of a corner-cube prism), both of which swing bac
 paths come from ray tracing on mirror segments (`js/optics.js`), and the chart of returned light
 over tilt counts the rays that hit the telescope again (`js/reflector-model.js`). `mount` returns
 `{ setPaused, setTilt, destroy }`.
+
+The Little Boy applet (`applets/little-boy`, namespace `LittleBoy`) is a port of the Unity project
+[beltoforion/LittleBoy](https://github.com/beltoforion/LittleBoy). All dimensions, colors and rules come
+from the Unity scene and scripts and live in `js/config.js`; since version 1.3.0 the projectile is slimmer
+(projectile to target 60 : 40 by mass, as in Little Boy), the atoms are denser and, since 1.4.0, spread
+evenly in space (golden-angle spirals on cylindrical shells) instead of being cut from a cubic lattice, and
+smaller so that each part alone stays subcritical, because with the original numbers the
+bomb mostly fizzled; since 1.10.0 there are about 8000 atoms instead of about 2000. The calculation
+(`js/simulation.js`) runs in fixed steps of 0.02 s, Unity's physics step: neutron paths are capsules tested
+against atom spheres, found through a uniform search grid per cylinder (`js/atom-grid.js`). A small chart
+shows the share of decayed atoms over time (`js/decay-chart.js`), and the parts can be labelled with leader
+lines (`js/part-labels.js`). The
+picture is drawn by a small WebGL 2 renderer (`js/renderer.js`, `js/shaders.js`) that reproduces Unity's
+Standard shader. The bomb casing is a third-party model under CC BY 4.0, see
+[`applets/little-boy/CREDITS.md`](applets/little-boy/CREDITS.md); `tools/convert-casing.mjs` turns the
+downloaded GLB file into `js/casing-mesh.js`. `mount` returns `{ fire, reset, setPaused, destroy }`.
 
 The lunar laser ranging applet (`applets/lunar-laser-ranging`, namespace `LunarLaserRanging`) shows
 Earth, Moon and their mean distance to scale and lets short green laser pulses run between them at

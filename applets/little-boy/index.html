@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Little Boy – Kettenreaktion nach dem Kanonenprinzip</title>
+	<link rel="stylesheet" href="../../shared/demo/applet.css"/>
+	<link rel="stylesheet" href="../../shared/exo-kit/exo-kit.css"/>
+	<link rel="stylesheet" href="little-boy.css"/>
+	<style>
+		.page .xk-root { max-width: 1200px; }
+	</style>
+</head>
+<body>
+<div class="page">
+
+	<nav class="appnav">
+		<a href="../../index.html">← Alle Applets</a>
+		<a href="https://beltoforion.de/de/little_boy/">Artikel auf beltoforion.de</a>
+	</nav>
+
+	<h1>Little Boy – Kettenreaktion nach dem Kanonenprinzip</h1>
+	<p>„Little Boy“, die Atombombe von Hiroshima, arbeitete nach dem Kanonenprinzip: Ein hohler Zylinder aus
+	   Uran-235 wird über einen zweiten Zylinder geschossen, erst zusammen sind beide überkritisch. Das Applet
+	   stellt das mit rund 8000 Atomen nach. Zerfällt ein Atom, sendet es zwei Neutronen auf zufälligen Geraden
+	   aus (grün und blau); jedes Atom, das auf einer solchen Geraden liegt, zerfällt im nächsten Schritt
+	   ebenfalls. Atome können auch von selbst zerfallen. Geschieht das zu früh, solange die beiden Zylinder noch
+	   getrennt sind, verpufft die Bombe.</p>
+
+	<div id="applet"></div>
+
+	<p class="hint">„Start“ schießt das Projektil ab. Erreicht es das Ziel, senden vier Initiatoren auf dem
+	   Tamper einen Schauer von Neutronen aus; 0,7 Sekunden später wird gewertet: Unter 20 % zerfallener Atome
+	   hat die Bombe nicht gezündet, unter 30 % ist sie verpufft, darüber gilt die Kettenreaktion als
+	   unkontrolliert. Länger wartet das Applet nicht, denn die überkritische Masse bliebe nicht liegen: Zündet
+	   sie nicht beim Einschieben oder gleich danach, zerlegt sich die Bombe beim Anschlag. Der Regler stellt
+	   ein, wie wahrscheinlich ein Atom je Sekunde von selbst zerfällt, von 0,001 bis 1 %; ganz links ist die
+	   spontane Spaltung aus. Ohne Initiatoren muss ein spontaner Zerfall die Kettenreaktion auslösen, sobald
+	   das Projektil weit genug über dem Ziel sitzt: Bei der Vorgabe von 0,03 % je Sekunde gelingt das in etwa
+	   sieben von zehn Läufen, ab 0,1 % in neun von zehn, am unteren Ende kaum je. Die Initiatoren machen die
+	   Zündung sicher. Bei hohen Raten zerfällt ein Teil der Atome schon im Flug, bevor die Teile zusammenkommen.</p>
+
+	<p class="hint">Das Diagramm oben rechts zeigt, welcher Anteil der Atome im Lauf der Zeit zerfallen ist. Die
+	   drei getönten Bereiche sind die der Wertung, die senkrechte Marke zeigt den Augenblick des Anschlags.
+	   „Beschriftung“ benennt die Baugruppen mit Hinweislinien; die Namen wandern mit, wenn man das Modell dreht.</p>
+
+	<p class="hint">Das Applet ist der Nachbau eines Unity-Programms. Maße, Farben und Rechenregeln sind von dort
+	   übernommen, auch die Eigenheiten: Die Neutronen fliegen bevorzugt quer zur Kanone, und ein Neutron lässt
+	   alle Atome auf seiner Bahn zerfallen, statt vom ersten eingefangen zu werden. Abweichend vom Original
+	   rechnet das Applet in festen Schritten von 0,02 Sekunden, unabhängig von der Bildrate; die Anzeige am
+	   Regler nennt die Wahrscheinlichkeit in Prozent (das Original zeigte den Bruchteil); das Modell lässt
+	   sich mit der Maus drehen; und die Neutronenspuren sind etwas breiter und bleiben kurz stehen, damit man
+	   sie sieht. In der Rechnung besteht jede Spur nur einen Schritt lang. Ein Schema, keine Kernphysik: Eine echte Kettenreaktion läuft in weniger als
+	   einer millionstel Sekunde ab.</p>
+
+	<p class="hint">Am Modell selbst ist gegenüber dem Unity-Programm geändert, weil die Bombe dort meist
+	   verpuffte: Projektil und Ziel stehen im Massenverhältnis 60 : 40 wie bei „Little Boy“ (38,5 kg und
+	   25,6 kg; das Original rechnete mit 76 : 24), der Tamper ist so schlank wie das Projektil, und es sind
+	   rund 8000 statt rund 1900 Atome: Sie sitzen dichter (Abstand 0,1575 statt 0,3), sind kleiner (0,042 statt
+	   0,08) und gleichmäßig im Raum verteilt statt aus einem Würfelgitter geschnitten. Damit ist jedes der
+	   beiden Teile für sich unterkritisch: Ein Zerfall löst dort im Mittel weniger als einen weiteren aus. Erst
+	   zusammengeschoben trägt sich die Kettenreaktion selbst; dann zerfällt etwa die Hälfte der Atome. Daran
+	   ist die Wertung angepasst (das Original verlangte 60 % für die Kettenreaktion und wartete eine Sekunde).
+	   Der Regler reicht von 0,001 bis 1 % je Sekunde (im Original von 0,1 bis 10 %): Mit viermal so vielen
+	   Atomen genügt eine kleinere Rate je Atom für dieselbe Zahl spontaner Zerfälle.</p>
+
+	<p class="hint">Bombenhülle: „<a href="https://sketchfab.com/3d-models/little-boy-atomic-bomb-32c19b1054ad4a5690c71434f6cdc25d">Little Boy Atomic Bomb</a>“
+	   von <a href="https://sketchfab.com/Nishfu">NishfuBercel</a>,
+	   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+	   nur die Geometrie, neu skaliert und durchsichtig gezeichnet.</p>
+
+	<script src="../../shared/exo-kit/js/kit.js"></script>
+	<script src="../../shared/exo-kit/js/frame-loop.js"></script>
+	<script src="../../shared/exo-kit/js/draw.js"></script>
+	<script src="../../shared/exo-kit/js/chart.js"></script>
+	<script src="../../shared/exo-kit/js/shell.js"></script>
+	<script src="js/config.js"></script>
+	<script src="js/texts.js"></script>
+	<script src="js/geometry.js"></script>
+	<script src="js/atom-lattice.js"></script>
+	<script src="js/neutron-paths.js"></script>
+	<script src="js/initiators.js"></script>
+	<script src="js/atom-grid.js"></script>
+	<script src="js/simulation.js"></script>
+	<script src="js/math3d.js"></script>
+	<script src="js/meshes.js"></script>
+	<script src="js/casing-mesh.js"></script>
+	<script src="js/casing.js"></script>
+	<script src="js/orbit-camera.js"></script>
+	<script src="js/lighting.js"></script>
+	<script src="js/path-trails.js"></script>
+	<script src="js/scene-view.js"></script>
+	<script src="js/shaders.js"></script>
+	<script src="js/renderer.js"></script>
+	<script src="js/decay-history.js"></script>
+	<script src="js/decay-chart.js"></script>
+	<script src="js/part-labels.js"></script>
+	<script src="js/view-input.js"></script>
+	<script src="js/hud.js"></script>
+	<script src="js/app.js"></script>
+	<script>
+	var applet = LittleBoy.mount(document.getElementById('applet'), { lang: 'de' });
+	</script>
+
+</div>
+</body>
+</html>
